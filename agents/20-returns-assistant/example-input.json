@@ -1,0 +1,12 @@
+{
+  "shop_name": "Corner Shop",
+  "order_number": "A1",
+  "customer_first_name": "Alex",
+  "item": "Jacket",
+  "delivery_date": "2026-12-10",
+  "request_date": "2026-12-20",
+  "return_window_days": 30,
+  "item_condition": "unused",
+  "reason": "wrong_size",
+  "return_address": "Street 1, The Hague"
+}

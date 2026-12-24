@@ -1,0 +1,12 @@
+{
+  "text": "Warning: disconnect the power before opening the pump. Maximum pressure is 6.5 bar. Replace the seal every 12 months.",
+  "source_language": "English",
+  "target_language": "Portuguese",
+  "industry": "Engineering",
+  "glossary": [
+    {
+      "source": "seal",
+      "target": "vedante"
+    }
+  ]
+}

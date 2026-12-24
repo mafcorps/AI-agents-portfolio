@@ -1,0 +1,22 @@
+{
+  "expenses": {
+    "filename": "e.csv",
+    "content_base64": "ZGF0ZSxlbXBsb3llZSxjYXRlZ29yeSx2ZW5kb3IsYW1vdW50LHJlY2VpcHQKMjAyNi0xMi0wMSxBbmEsTWVhbHMsQ2FmZSBDZW50cmFsLDMyLjUwLHllcwoyMDI2LTEyLTAxLEFuYSxNZWFscyxDYWZlIENlbnRyYWwsMzIuNTAseWVzCjIwMjYtMTItMDIsUnVpLCxCaXN0cm8gVW0sNTUuMDAseWVzCjIwMjYtMTItMDMsUnVpLEhvdGVsLElubiwxNDAsbm8KMjAyNi0xMi0wNCxBbmEsLFp5eCBMZGEsMjAseWVzCg=="
+  },
+  "company_name": "Corner Cafe",
+  "limits": [
+    {
+      "category": "Meals",
+      "per_expense": "40"
+    },
+    {
+      "category": "Hotel",
+      "per_expense": "150"
+    },
+    {
+      "category": "Office",
+      "per_expense": "100"
+    }
+  ],
+  "receipt_required_from": "100"
+}

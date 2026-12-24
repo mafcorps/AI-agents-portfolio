@@ -1,0 +1,11 @@
+{
+  "business_name": "Bella Luna",
+  "business_type": "Restaurant",
+  "customer_name": "Alex",
+  "rating": 1,
+  "review": "Fifty minutes for cold pasta. The waiter rolled his eyes. Never again.",
+  "review_date": "2025-01-10",
+  "previous_complaints": [
+    "We waited almost an hour for the main course."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "handbook": {
+    "filename": "handbook.txt",
+    "content_base64": "VGVhbSBoYW5kYm9vay4gT3BlbmluZyBob3VycyBhcmUgZnJvbSA4OjAwIHRvIDE4OjAwLiBFdmVyeSBiYXJpc3RhIGNvbXBsZXRlcyB0aGUgaHlnaWVuZSB0cmFpbmluZyBpbiB0aGUgZmlyc3Qgd2Vlay4gV2UgdXNlIHRoZSBQbGFubnkgYXBwIGZvciBzaGlmdHMuIFJlcG9ydCBzaWNrbmVzcyBieSBwaG9uZSBiZWZvcmUgNzowMC4gSG9saWRheXMgbmVlZCBhcHByb3ZhbCBmcm9tIHRoZSBtYW5hZ2VyIHR3byB3ZWVrcyBiZWZvcmUu"
+  },
+  "first_name": "Ana",
+  "role": "Barista",
+  "start_date": "2027-01-09",
+  "manager": "Rui"
+}

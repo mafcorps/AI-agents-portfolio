@@ -1,0 +1,9 @@
+{
+  "invoices": {
+    "filename": "invoices.csv",
+    "content_base64": "aW52b2ljZV9udW1iZXIsY3VzdG9tZXJfbmFtZSxjdXN0b21lcl9lbWFpbCxpbnZvaWNlX2RhdGUsZHVlX2RhdGUsYW1vdW50LHBheW1lbnRfc3RhdHVzCklOVi0xLEFsZmEsYUBleGFtcGxlLmNvbSwyMDI1LTAxLTAxLDIwMjUtMDItMDEsIjEuMjUwLDAwIix1bnBhaWQKSU5WLTIsQmV0YSxiQGV4YW1wbGUuY29tLDIwMjUtMDEtMDEsMjAyNS0wMi0wMSw4MCxwYWlkCg=="
+  },
+  "company_name": "Storefront Studio",
+  "company_email": "hello@example.com",
+  "currency": "EUR"
+}

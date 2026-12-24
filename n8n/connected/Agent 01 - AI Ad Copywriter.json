@@ -1,0 +1,274 @@
+{
+  "name": "Agent 01 - AI Ad Copywriter (connected)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "AI Ad Copywriter",
+        "formDescription": "Writes Meta and Google ads that respect the facts and the platform limits.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Business name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Website url"
+            },
+            {
+              "fieldLabel": "Product service",
+              "requiredField": true,
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Target audience",
+              "requiredField": true,
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Objective",
+              "requiredField": true,
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Platform",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Meta Ads"
+                  },
+                  {
+                    "option": "Google Ads"
+                  },
+                  {
+                    "option": "Both"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Additional info",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Use research",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Language",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "English"
+                  },
+                  {
+                    "option": "Portuguese"
+                  },
+                  {
+                    "option": "Spanish"
+                  },
+                  {
+                    "option": "French"
+                  },
+                  {
+                    "option": "German"
+                  },
+                  {
+                    "option": "Dutch"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0b570789-f472-5697-ac15-972005bb929f",
+      "name": "Form",
+      "webhookId": "87e5cabc-726f-5fc0-be9f-c62248da489e"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turns the form into the JSON that the agents service expects.\nconst map = [{\"key\": \"business_name\", \"label\": \"Business name\", \"how\": \"text\"}, {\"key\": \"website_url\", \"label\": \"Website url\", \"how\": \"text\"}, {\"key\": \"product_service\", \"label\": \"Product service\", \"how\": \"text\"}, {\"key\": \"target_audience\", \"label\": \"Target audience\", \"how\": \"text\"}, {\"key\": \"objective\", \"label\": \"Objective\", \"how\": \"text\"}, {\"key\": \"platform\", \"label\": \"Platform\", \"how\": \"text\"}, {\"key\": \"additional_info\", \"label\": \"Additional info\", \"how\": \"text\"}, {\"key\": \"use_research\", \"label\": \"Use research\", \"how\": \"bool\"}, {\"key\": \"language\", \"label\": \"Language\", \"how\": \"text\"}];\nconst item = $input.first(), form = item.json, body = {};\nconst clean = v => String(v ?? '').trim();\nconst files = async names => Promise.all(names.map(async n => ({\n  filename: item.binary[n].fileName || n,\n  content_base64: (await this.helpers.getBinaryDataBuffer(0, n)).toString('base64') })));\nfor (const m of map) {\n  const raw = form[m.label];\n  if (m.how === 'file' || m.how === 'files') {\n    const base = m.label.replace(/\\W/g, '_');\n    const names = Object.keys(item.binary || {}).filter(n => n === base || (n.startsWith(base + '_') && /^\\d+$/.test(n.slice(base.length + 1))));\n    if (names.length) { const f = await files(names); body[m.key] = m.how === 'file' ? f[0] : f; }\n    continue;\n  }\n  if (Array.isArray(raw)) { if (raw.length) body[m.key] = raw; continue; }\n  const v = clean(raw);\n  if (!v) continue;\n  if (m.how === 'number') body[m.key] = Number.isNaN(Number(v.replace(',', '.'))) ? v : Number(v.replace(',', '.'));\n  else if (m.how === 'bool') body[m.key] = v === 'Yes';\n  else if (m.how === 'date') body[m.key] = v.slice(0, 10);\n  else if (m.how === 'lines') body[m.key] = v.split('\\n').map(clean).filter(Boolean);\n  else if (m.how === 'document') body[m.key] = [{ title: 'Your information', text: v }];\n  else if (m.how === 'records') body[m.key] = v.split('\\n').map(clean).filter(Boolean).map(l => {\n    const parts = l.split(m.sep), out = {};\n    m.names.forEach((n, i) => { out[n] = clean(i === m.names.length - 1 ? parts.slice(i).join(m.sep) : parts[i]); });\n    return out; });\n  else body[m.key] = v;\n}\nreturn [{ json: { body } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "350fe9a6-65d8-5d7d-bbd9-45ec444f7280",
+      "name": "Build Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://agents:8020/v1/agents/01/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $workflow.id }}-{{ $execution.id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 900000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "0a514f28-fdd6-5c22-b469-ca2724772703",
+      "name": "Agents Service",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepares a safe page. Text written by customers can never become code in the browser.\nconst res = $input.first().json, r = res.body || {};\nconst safe = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\\]\\(\\s*(?!https?:)/gi, '] (');\nlet md;\nif (r.report_markdown) {\n  const notes = [...(r.human_review?.reasons || []).map(x => `**Check:** ${x}`), ...(r.warnings || [])];\n  const cost = r.usage?.estimated_cost_usd == null ? 'unknown' : `${r.usage.estimated_cost_usd} USD`;\n  md = (notes.length ? '## Before you use this\\n\\n' + notes.map(n => `- ${n}`).join('\\n') + '\\n\\n---\\n\\n' : '') + r.report_markdown + `\\n\\n---\\n\\nDraft for a person to review. Estimated cost: ${cost}. Run ${r.run_id}.`;\n} else {\n  const why = r.error?.message || r.detail || 'The agents service did not answer. Check that it is running and that the address and the key are right.';\n  md = '# This did not work\\n\\n' + (typeof why === 'string' ? why : JSON.stringify(why)) + (r.error?.retryable ? '\\n\\nYou can try again in a few minutes.' : '');\n}\nreturn [{ json: { md: safe(md) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "ca99e6d9-9324-549c-9d9f-084672963aaa",
+      "name": "Prepare Page"
+    },
+    {
+      "parameters": {
+        "mode": "markdownToHtml",
+        "markdown": "={{ $json.md }}",
+        "destinationKey": "html",
+        "options": {
+          "tables": true,
+          "simpleLineBreaks": false
+        }
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "id": "46d85a3e-6c44-5340-9821-5439b08dc36e",
+      "name": "To HTML"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<!doctype html><meta charset=\"utf-8\"><title>AI Ad Copywriter</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#1c2024}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid #d5d9df;padding:8px 10px;text-align:left;vertical-align:top}blockquote{border-left:4px solid #8a94a6;margin:0;padding-left:14px}h1,h2,h3{line-height:1.25;margin:28px 0 10px!important}p,ul,table,blockquote{margin:0 0 14px!important}ul{padding-left:22px!important}hr{margin:22px 0!important}</style>{{ $json.html }}"
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "43a0a527-3107-5f5a-91f3-094b6abd2304",
+      "name": "Show Result",
+      "webhookId": "5806bda6-d6e3-565c-b2d1-c44454ba59a2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Form": {
+      "main": [
+        [
+          {
+            "node": "Build Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Request": {
+      "main": [
+        [
+          {
+            "node": "Agents Service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agents Service": {
+      "main": [
+        [
+          {
+            "node": "Prepare Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Page": {
+      "main": [
+        [
+          {
+            "node": "To HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To HTML": {
+      "main": [
+        [
+          {
+            "node": "Show Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

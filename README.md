@@ -2,7 +2,7 @@
 
 20 small AI agents for small businesses. Each one does one job, checks its own work and tells you when a person must look.
 
-**Status:** the code is complete and tested with simulated AI. All 20 also gave a useful answer with the real AI, with one made-up example each. No agent is ready for customers yet. See [docs/READINESS.md](docs/READINESS.md).
+**Status:** the code is complete and tested with simulated AI. All 20 were also tried with the real AI, on one easy and one hard example each. No agent works without a person: read every result before a customer sees it. See [docs/READINESS.md](docs/READINESS.md).
 
 ## The agents
 

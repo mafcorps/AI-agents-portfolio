@@ -80,7 +80,7 @@ You are a technical translator.
         texts, terms, amb, mismatch = [], {}, [], False
         for n, part in enumerate(chunks(prep.content, self.PART), 1):
             r = ctx.ask(self.system(inp, ctx), f"<input>\n{self.fence(info)}\n\nGLOSSARY\n{self.fence(gl)}\n\nDOCUMENT PART {n}\n{self.fence(part)}\n</input>", Part)
-            a, b = Counter(numbers(part)), Counter(numbers(r.translation))
+            a, b = Counter(numbers(part)), Counter(numbers(re.sub(r"(?<![\d.,])(\d{1,3})[ \u00a0\u202f](?=\d{3}(?!\d))", r"\1", r.translation)))
             lost, new = list((a - b).elements()), list((b - a).elements())
             for x in list(new):  # 1,500 in English is 1.500 in Portuguese: the same number
                 same = next((y for y in lost if Decimal(y) in (Decimal(x) * 1000, Decimal(x) / 1000) and re.search(r"\d[.,]\d{3}\b", r.translation + part)), None)

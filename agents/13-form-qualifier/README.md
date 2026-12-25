@@ -2,7 +2,7 @@
 
 **Scores each new enquiry with the same rules and drafts the reply.**
 
-Status: **development complete, tested with simulated AI. Works with the real AI in one made-up example.** Not ready for customers. Next step after that: connection to a real website form.
+Status: **development complete, tested with simulated AI. Tried with the real AI on one easy and one hard example.** Not ready for customers. Next step after that: connection to a real website form.
 
 ## The problem
 

@@ -194,7 +194,7 @@ class Agent:
     id: ClassVar[str]
     name: ClassVar[str]
     tagline: ClassVar[str]
-    version: ClassVar[str] = "1.2.1"
+    version: ClassVar[str] = "1.2.2"
     Input: ClassVar[type[AgentInput]]
     Output: ClassVar[type[BaseModel]]
     instructions: ClassVar[str]

@@ -80,7 +80,7 @@ def readme(a):
     if i == "15":
         keys += "- `TRELLO_KEY` and `TRELLO_TOKEN`, or `NOTION_TOKEN`: optional, to send tasks\n"
     return "\n\n".join([
-        f"# {i}. {a.name}", f"**{a.tagline}.**", "Status: **development complete, tested with simulated AI. " + "Works with the real AI in one made-up example." + "** Not ready for customers." + (f" Next step after that: {missing[0].lower() + missing[1:]}." if missing else ""),
+        f"# {i}. {a.name}", f"**{a.tagline}.**", "Status: **development complete, tested with simulated AI. " + "Tried with the real AI on one easy and one hard example." + "** Not ready for customers." + (f" Next step after that: {missing[0].lower() + missing[1:]}." if missing else ""),
         f"## The problem\n\n{problem}\n\nMade for: {customer[0].lower() + customer[1:] if not customer.startswith('B2B') else customer}.", "## Features\n\n" + bullets(feats),
         "## Architecture\n\n1. Checks the input. Wrong input is refused before any cost.\n2. Fixed rules prepare the data and take every decision that can be a rule.\n3. The AI answers in a fixed structure. An invalid answer gets one correction, then the run fails.\n4. The answer is checked again: quotes, numbers, limits and forbidden promises.\n5. You get a result, a report and the reasons for human review.",
         f"Code: [`microagents/agents/{a.__module__.split('.')[-1]}.py`](../../microagents/agents/{a.__module__.split('.')[-1]}.py)", "## Input\n\n" + fields(a) + "\n\nFiles are sent as `{\"filename\": \"a.pdf\", \"content_base64\": \"...\"}`, up to 10 MB each.",
@@ -100,12 +100,12 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "README.md").write_text(readme(a), encoding="utf-8")
         (d / "example-input.json").write_text(json.dumps(a.example(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    rows = [[a.id, a.name, readiness(i)[1], "Yes", "Yes", "One example", "**No**", "**No**", D[i][6] or "More real AI tests"] for i, a in AGENTS.items()]
+    rows = [[a.id, a.name, readiness(i)[1], "Yes", "Yes", "Two examples", "**No**", "**No**", D[i][6] or "More real AI tests"] for i, a in AGENTS.items()]
     parts = list(readiness("01")[0])
     (ROOT / "docs" / "READINESS.md").write_text("\n\n".join([
-        "# Readiness", "**No agent is production-ready yet.** The code is complete and passes the simulated tests. On 25 December 2026 all 20 agents gave a useful answer with the real AI, with one made-up example each. One example is not enough to trust an agent with customers.",
+        "# Readiness", "**No agent is production-ready yet.** The code is complete and passes the simulated tests. On 25 December 2026 all 20 agents were tried with the real AI, on one easy and one hard example each, and repaired. Agent 12 found no real signal in any run, so its main function is not proven. Two examples are not enough to trust an agent without a person who reads every result.",
         "## Score", "" + table(["#", "Agent", "Score", "Development complete", "Mock tested", "Real API tested", "Production validated", "Commercially validated", "Next gap"], rows),
-        "How the score works: " + ", ".join(p for p in parts) + ". One good example with the real AI gives 5 of the 15 points. An agent loses 5 points in the core function when part of the plan is still missing.",
+        "How the score works: " + ", ".join(p for p in parts) + ". A good answer to a few examples with the real AI gives 5 of the 15 points. An agent loses 5 points in the core function when part of the plan is still missing.",
         "## When is an agent production-ready?\n\n1. `pytest -m real_api` passes for that agent.\n2. A person reads 20 real or realistic results and finds no serious mistake.\n3. The cost is measured, not only estimated.\n4. Data agreements and a privacy text are ready.\n5. Agent 14 also needs a legal review and a bias test. Agent 16 needs its warning checked by a lawyer.",
         "## Missing keys and services\n\n" + table(["What", "For", "Cost", "Who"], [["OpenAI key with credit", "All 20", "Paid by use", "Owner"], ["New Tavily key", "05 and 12 always. 01 and 02 optional", "1,000 credits a month are free", "Owner"], ["n8n", "Forms. The API works without it", "Free on your own computer with Docker", "Owner"], ["GitHub access", "To push this branch", "Free", "Owner"], ["Trello or Notion token", "15, optional", "Free", "Owner"], ["Review sites, accounting software, web shop and postage", "Extra functions of 09, 10 and 20", "Depends", "Later"]]),
         "## Actions for the owner, in this order\n\n1. Run the harder trials in [trials](../trials/README.md) with the real AI and read the answers.\n2. Push the `develop` branch and open a pull request.\n3. Try one agent with real texts and read 20 results.\n4. Choose one agent and show it to three possible customers."]) + "\n", encoding="utf-8")

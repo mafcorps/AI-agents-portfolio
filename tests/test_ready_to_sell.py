@@ -157,7 +157,7 @@ def test_text_goes_to_european_portuguese():
     assert "European Portuguese, as in Portugal" in r.calls[0]["user"] and "never Brazilian" in r.calls[0]["system"]
 
 
-@pytest.mark.parametrize("text,ok", [("a cada 1.500 horas, 24,5 Nm", True), ("a cada 1.600 horas, 24,5 Nm", False), ("a cada 1.500 horas, 245 Nm", False)])
+@pytest.mark.parametrize("text,ok", [("a cada 1.500 horas, 24,5 Nm", True), ("a cada 1 500 horas, 24,5 Nm", True), ("a cada 1.600 horas, 24,5 Nm", False), ("a cada 1.500 horas, 245 Nm", False)])
 def test_08_a_thousand_is_the_same_number(text, ok):
     r = go("08", lambda o: o.update(translation=text), text="every 1,500 hours, 24.5 Nm", glossary=[])
     assert said(r, "check the numbers") is not ok
@@ -215,3 +215,11 @@ def test_fixed_reasons_follow_the_language():
     assert "despesas, com" in t and "Possível repetição de CSV 2" in t and "acima do limite" in t
     assert "Het bericht noemt een veiligheidsprobleem" in go("20", language="Dutch", customer_message="It gave me a shock.").report_markdown
     assert "**Kritiek**" in go("10", lambda o: o.update(severity="Critical"), language="Dutch").report_markdown
+
+
+@pytest.mark.parametrize("quote,ok", [("Então fica decidido, fechamos dia 2 para inventário. Carla, concordas? Concordo.", True), ("Inês: Então fica decidido, fechamos dia 2 para inventário ... Carla: Concordo.", True), ("fechamos dia 2 para inventário / Concordo", True),
+                                      ("Então fica decidido, abrimos dia 2. Concordo.", False), ("Concordo.", False), ("fechamos dia 2 para inventário. O chefe mandou.", False), ("", False)])
+def test_15_a_quote_can_join_two_people(quote, ok):
+    text = json.loads((ROOT / "trials" / "15.json").read_text(encoding="utf-8"))["transcript"]
+    r = go("15", lambda o: o.update(decisions=[dict(decision="Closed on 2 January", quote=quote)], tasks=[]), transcript=text)
+    assert (len(r.result["decisions"]) == 1) is ok and ("A possible decision has no proof" in r.human_review.reasons) is not ok

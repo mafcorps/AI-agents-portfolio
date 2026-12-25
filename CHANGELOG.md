@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.2 - 25 December 2026, branch `develop`
+
+The second run of the harder trials, with version 1.2.1, confirmed the repairs. Three points were left:
+
+- 15 lost a real decision, because the AI joined the words of two people in one quote. Each part is now checked on its own, and a decision without proof always asks for review
+- 08 knows that 1 500, 1.500 and 1,500 can be the same number
+- 04 no longer writes words from the form, such as "physical store"
+
 ## 1.2.1 - 25 December 2026, branch `develop`
 
 Repairs after the 20 harder trials with the real AI. All 20 answered. 11 answers had something a customer would not accept.

@@ -2,7 +2,7 @@
 
 **Plans up to 30 days of short videos with scripts and captions.**
 
-Status: **development complete, tested with simulated AI. Works with the real AI in one made-up example.** Not ready for customers.
+Status: **development complete, tested with simulated AI. Tried with the real AI on one easy and one hard example.** Not ready for customers.
 
 ## The problem
 

@@ -2,7 +2,7 @@
 
 **Applies the return policy and EU rules, and drafts the reply. It never refunds.**
 
-Status: **development complete, tested with simulated AI. Works with the real AI in one made-up example.** Not ready for customers. Next step after that: postage labels and a shop connection.
+Status: **development complete, tested with simulated AI. Tried with the real AI on one easy and one hard example.** Not ready for customers. Next step after that: postage labels and a shop connection.
 
 ## The problem
 

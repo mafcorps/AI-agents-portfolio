@@ -44,6 +44,16 @@ def quote_in(quote: str, source: str, min_chars: int = 8) -> bool:
     return len(q) >= min_chars and q in squash(source)
 
 
+def spoken_in(quote: str, transcript: str) -> bool:
+    """Like quote_in, for talks: the quote may join the words of two people. Every part must be there word for word."""
+    if quote_in(quote, transcript, 12):  # a loose "I agree" proves nothing
+        return True
+    parts = [squash(re.sub(r"^\W*[^\W\d_][\w' .-]{0,30}:\s", "", x)) for x in re.split(r"\n|\.{3}|…|\s/\s|[\"“”«»]|(?<=[.!?])\s+", quote)]
+    parts = [x for x in parts if x]
+    src = squash(transcript)
+    return any(len(x) >= 12 for x in parts) and all(x in src for x in parts)
+
+
 def words(s: str) -> int:
     return len((s or "").split())
 

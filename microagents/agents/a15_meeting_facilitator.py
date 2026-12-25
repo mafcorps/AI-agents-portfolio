@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from ..core.contract import Agent, AgentInput, FileInput, Prepared
 from ..core.errors import AgentError
-from ..core.text import bullets, norm, quote_in, table, words
+from ..core.text import bullets, norm, quote_in, spoken_in, table, words
 
 DAYS = {d: i for i, names in enumerate([("monday", "segunda", "segunda feira", "maandag"), ("tuesday", "terça", "terça feira", "dinsdag"), ("wednesday", "quarta", "quarta feira", "woensdag"), ("thursday", "quinta", "quinta feira", "donderdag"),
                                       ("friday", "sexta", "sexta feira", "vrijdag"), ("saturday", "sábado", "zaterdag"), ("sunday", "domingo", "zondag")]) for d in names}
@@ -103,7 +103,7 @@ class MeetingFacilitator(Agent):
     Input, Output = Input, Output
     instructions = """
 You write minutes that people who missed the meeting can trust.
-- A decision needs clear agreement, with a quote. A suggestion that nobody confirmed goes under proposals_not_decided.
+- A decision needs clear agreement, with a quote. Copy one continuous piece of the transcript, best the sentence where the decision is said. A suggestion that nobody confirmed goes under proposals_not_decided.
 - A task needs a quote. The owner is a participant who accepted it or was clearly given it. Otherwise leave the owner empty.
 - Copy the deadline exactly as it was said. Do not calculate dates.
 - Leave out private remarks that have nothing to do with the work."""
@@ -123,10 +123,11 @@ You write minutes that people who missed the meeting can trust.
 
     def check(self, inp, prep, out, ctx):
         src = prep.content
-        good = [d for d in out.decisions if quote_in(d.quote, src)]
+        good = [d for d in out.decisions if spoken_in(d.quote, src)]
         moved = [d.decision for d in out.decisions if d not in good]
         if moved:
-            ctx.warn(f"{len(moved)} decision(s) without proof were moved to the proposals.")
+            ctx.warn(f"{len(moved)} decision(s) without proof were moved to the proposals: {'; '.join(moved)}.")
+            ctx.need_review("A possible decision has no proof")
         out.decisions, out.proposals_not_decided = good, out.proposals_not_decided + moved
         rows, names = [], {}
         for p in inp.participants:
@@ -138,7 +139,7 @@ You write minutes that people who missed the meeting can trust.
                 names.setdefault(f, p)
         kept = []
         for t in out.tasks:
-            if not quote_in(t.quote, src):
+            if not spoken_in(t.quote, src):
                 ctx.warn(f"A task without proof was removed: {t.task}.")
                 continue
             t.owner = names.get(norm(t.owner), "")

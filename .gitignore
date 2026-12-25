@@ -16,3 +16,4 @@ dist/
 *.key
 customer-data/
 n8n/data/
+resultados-*

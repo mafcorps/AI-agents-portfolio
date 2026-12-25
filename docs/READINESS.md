@@ -1,35 +1,33 @@
 # Readiness
 
-**No agent is production-ready yet.** The code is complete and passes the simulated tests. The real AI was never called, because there is no OpenAI key. An agent needs a verified AI connection before it can be called production-ready.
+**No agent is production-ready yet.** The code is complete and passes the simulated tests. On 25 December 2026 each agent ran once with the real AI, with a made-up example. 18 gave a useful result, 04 failed and 11 found no clip. One run is not enough to trust an agent with customers.
 
 ## Score
 
-The maximum without a real key is 75 of 100.
-
 | # | Agent | Score | Development complete | Mock tested | Real API tested | Production validated | Commercially validated | Next gap |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 01 | AI Ad Copywriter | 75 | Yes | Yes | **No** | **No** | **No** | Real AI test |
-| 02 | Content Pulse | 75 | Yes | Yes | **No** | **No** | **No** | Real AI test |
-| 03 | ContentForge | 75 | Yes | Yes | **No** | **No** | **No** | Real AI test |
-| 04 | Local SEO Optimizer | 75 | Yes | Yes | **No** | **No** | **No** | Real AI test |
-| 05 | Lead Detective | 75 | Yes | Yes | **No** | **No** | **No** | Real AI test |
-| 06 | ProposalCraft | 75 | Yes | Yes | **No** | **No** | **No** | Real AI test |
-| 07 | Objection Manager | 75 | Yes | Yes | **No** | **No** | **No** | Real AI test |
-| 08 | Technical Translator | 75 | Yes | Yes | **No** | **No** | **No** | Real AI test |
-| 09 | The Polite Debt Collector | 70 | Yes | Yes | **No** | **No** | **No** | Direct connection to accounting software |
-| 10 | Crisis Feedback Manager | 70 | Yes | Yes | **No** | **No** | **No** | Automatic watching of review sites |
+| 01 | AI Ad Copywriter | 80 | Yes | Yes | One run | **No** | **No** | More real AI tests |
+| 02 | Content Pulse | 80 | Yes | Yes | One run | **No** | **No** | More real AI tests |
+| 03 | ContentForge | 80 | Yes | Yes | One run | **No** | **No** | More real AI tests |
+| 04 | Local SEO Optimizer | 75 | Yes | Yes | **No** | **No** | **No** | More real AI tests |
+| 05 | Lead Detective | 80 | Yes | Yes | One run | **No** | **No** | More real AI tests |
+| 06 | ProposalCraft | 80 | Yes | Yes | One run | **No** | **No** | More real AI tests |
+| 07 | Objection Manager | 80 | Yes | Yes | One run | **No** | **No** | More real AI tests |
+| 08 | Technical Translator | 80 | Yes | Yes | One run | **No** | **No** | More real AI tests |
+| 09 | The Polite Debt Collector | 75 | Yes | Yes | One run | **No** | **No** | Direct connection to accounting software |
+| 10 | Crisis Feedback Manager | 75 | Yes | Yes | One run | **No** | **No** | Automatic watching of review sites |
 | 11 | Clip Finder | 70 | Yes | Yes | **No** | **No** | **No** | Transcription test with real audio |
-| 12 | Buying Signal Hunter | 70 | Yes | Yes | **No** | **No** | **No** | A schedule and an alert |
-| 13 | Form Qualifier | 70 | Yes | Yes | **No** | **No** | **No** | Connection to a real website form |
-| 14 | CV Screener | 70 | Yes | Yes | **No** | **No** | **No** | Legal review and a bias test |
-| 15 | Meeting Facilitator | 70 | Yes | Yes | **No** | **No** | **No** | Real audio, Trello and Notion tests |
-| 16 | Contract Auditor | 75 | Yes | Yes | **No** | **No** | **No** | Real AI test |
-| 17 | Onboarding Guide | 75 | Yes | Yes | **No** | **No** | **No** | Real AI test |
-| 18 | Expense Analyst | 70 | Yes | Yes | **No** | **No** | **No** | Photo reading test with real receipts |
-| 19 | Smart FAQ | 70 | Yes | Yes | **No** | **No** | **No** | Chat window for a website |
-| 20 | Returns Assistant | 70 | Yes | Yes | **No** | **No** | **No** | Postage labels and a shop connection |
+| 12 | Buying Signal Hunter | 75 | Yes | Yes | One run | **No** | **No** | A schedule and an alert |
+| 13 | Form Qualifier | 75 | Yes | Yes | One run | **No** | **No** | Connection to a real website form |
+| 14 | CV Screener | 75 | Yes | Yes | One run | **No** | **No** | Legal review and a bias test |
+| 15 | Meeting Facilitator | 75 | Yes | Yes | One run | **No** | **No** | Real audio, Trello and Notion tests |
+| 16 | Contract Auditor | 80 | Yes | Yes | One run | **No** | **No** | More real AI tests |
+| 17 | Onboarding Guide | 80 | Yes | Yes | One run | **No** | **No** | More real AI tests |
+| 18 | Expense Analyst | 75 | Yes | Yes | One run | **No** | **No** | Photo reading test with real receipts |
+| 19 | Smart FAQ | 75 | Yes | Yes | One run | **No** | **No** | Chat window for a website |
+| 20 | Returns Assistant | 75 | Yes | Yes | One run | **No** | **No** | Postage labels and a shop connection |
 
-How the score works: Core function (25), Input checks and errors (10), Simulated tests (15), n8n workflow (10), Security (10), Documentation (5), Real AI tests (15), Real use (5), Paying customer (5). An agent loses 5 points in the core function when part of the plan is still missing.
+How the score works: Core function (25), Input checks and errors (10), Simulated tests (15), n8n workflow (10), Security (10), Documentation (5), Real AI tests (15), Real use (5), Paying customer (5). One good run with the real AI gives 5 of the 15 points. An agent loses 5 points in the core function when part of the plan is still missing.
 
 ## When is an agent production-ready?
 

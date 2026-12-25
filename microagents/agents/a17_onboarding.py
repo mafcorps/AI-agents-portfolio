@@ -34,7 +34,7 @@ class Input(AgentInput):
 class Step(BaseModel):
     day: Annotated[int, Field(ge=1, le=5)]
     activity: str
-    with_whom: str
+    with_whom: str = Field(description="A person or role named in the input, such as the manager. Empty when unknown")
     quote: str = Field(description="Handbook sentence this is based on, or empty for your own suggestion")
 
 
@@ -65,6 +65,7 @@ You prepare the first week of a new colleague from the company handbook.
 - Rules, tools, people and benefits come only from the handbook, with a word-for-word quote.
 - An activity without a quote is your own suggestion. That is allowed, but leave the quote empty.
 - Cover days 1 to 5 with at least one step each. Fit the role and the experience.
+- Make each activity concrete: what the person does, and what they can do alone at the end. Do not repeat an activity.
 - Welcome message: at most 100 words, warm, without promises.
 - Never invent a policy, a person, a password or a benefit."""
     QA = """

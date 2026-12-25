@@ -26,7 +26,7 @@ def test_11_formats():
 def test_11_times_come_from_the_transcript():
     r = go("11")
     t = r.result["timing"]
-    assert [(x["start"], x["end"]) for x in t] == [("00:00:00", "00:00:30"), ("00:01:10", "00:01:50")] and warn(r, "removed")
+    assert [(x["start"], x["end"]) for x in t] == [("00:00:00", "00:00:24"), ("00:00:56", "00:01:28")] and warn(r, "removed")
 
 
 def test_11_without_times_never_invents_them():

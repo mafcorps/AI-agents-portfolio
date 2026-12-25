@@ -2,7 +2,7 @@
 
 **Answers customers only with what your documents say, and shows the proof.**
 
-Status: **development complete, tested with simulated AI. Not tested with the real AI yet.** Next step after that: chat window for a website.
+Status: **development complete, tested with simulated AI. One run with the real AI worked, with version 1.0.0.** Not ready for customers. Next step after that: chat window for a website.
 
 ## The problem
 

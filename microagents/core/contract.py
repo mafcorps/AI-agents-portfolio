@@ -171,7 +171,7 @@ class Context:
                 problem = short_errors(e)
                 note = f"\n\nYour last answer did not follow the format. Fix these points and answer again: {problem}"
                 message = user + note if isinstance(user, str) else [*user, {"type": "text", "text": note}]
-        raise AgentError("AI_OUTPUT_INVALID", "The AI answer did not follow the expected format after two tries.", True)
+        raise AgentError("AI_OUTPUT_INVALID", f"The AI answer did not follow the expected format after two tries. Problem: {problem}", True)
 
 
 BASE_RULES = """
@@ -191,7 +191,7 @@ class Agent:
     id: ClassVar[str]
     name: ClassVar[str]
     tagline: ClassVar[str]
-    version: ClassVar[str] = "1.0.0"
+    version: ClassVar[str] = "1.1.0"
     Input: ClassVar[type[AgentInput]]
     Output: ClassVar[type[BaseModel]]
     instructions: ClassVar[str]

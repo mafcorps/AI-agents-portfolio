@@ -1,25 +1,42 @@
 # Test report
 
-Date: 24 December 2026. Python 3.13 on Linux, n8n 2.50.20.
+Date: 25 December 2026, version 1.1.0. Python 3.13 on Linux, n8n 2.50.20.
 
-**Everything passes with simulated AI. Nothing was tested with a real AI, a real search or a real customer.**
+**Everything passes with simulated AI. In the first run with the real AI, 18 of 20 agents gave a useful result.** The repairs after that run were not tested with the real AI yet.
 
 ## Results
 
 | Test | Result | Kind |
 | --- | --- | --- |
-| Automated tests | 789 passed, 0 failed, 20 skipped | Simulated |
-| Code used by the tests | 94% of 2,843 statements | Simulated |
+| Automated tests | 796 passed, 0 failed, 20 skipped | Simulated |
+| Code used by the tests | 94% of 2,887 statements | Simulated |
 | Installation in a clean environment, then all tests | Passed | Simulated |
 | The 20 example inputs from the command line | 20 of 20 | Simulated |
-| Standalone workflows in n8n | 20 of 20. Every form field reached the AI | n8n was real, the AI was simulated |
-| Connected workflows in n8n | 20 of 20 | n8n was real, the AI was simulated |
+| Standalone workflows in n8n, version 1.0.0 | 20 of 20. Every form field reached the AI | n8n was real, the AI was simulated |
+| Connected workflows in n8n, version 1.0.0 | 20 of 20 | n8n was real, the AI was simulated |
 | Agent 09 with two late invoices, and with none | Two emails, and a clear message | Same |
 | Page with dangerous code in the input | The code was shown as text or removed | Same |
 | Service switched off | Clear message | Same |
-| Real AI tests | **Skipped, no key** | Real |
+| First run with the real AI, version 1.0.0 | 19 of 20 answered, 04 failed | Real |
 
 The 20 skipped tests are the ones that need real keys, one for each agent.
+
+## First run with the real AI
+
+25 December 2026, on the owner's Mac, with `gpt-6-luna` and Tavily. One made-up example for each agent. All of it together cost about 0.11 USD.
+
+| # | What went wrong | Repair in 1.1.0 |
+| --- | --- | --- |
+| All | The AI could not see how many items a list needs | The limits are now in the request, and extra items are cut |
+| 04 | The answer did not follow the format. Most likely the same cause | Limits added, and errors now say what was wrong |
+| 05 | Used facts about other companies, and told the contact that we could not verify them | Those facts are left out, and such messages are flagged |
+| 08 | Wrote 6.5 in Portuguese instead of 6,5 | Decimals follow the target language |
+| 11 | Found no clip, because the example text was meaningless | A real example, and a clear message when there is no clip |
+| 16 | Said that price changes and governing law were not mentioned | Better search words, and found risks count as mentioned |
+| 17 | Vague activities, and "Not specified in the handbook" in every row | Clearer instructions |
+| 18 | Gave no questions to send | Clearer instructions. Code writes a question when the AI does not |
+
+The other answers were read once and had no serious mistake.
 
 ## What the tests cover
 
@@ -31,8 +48,8 @@ The 20 skipped tests are the ones that need real keys, one for each agent.
 
 ## Not tested
 
-- Quality of real AI answers with `gpt-6-luna`
-- Real Tavily results
+- Version 1.1.0 with the real AI
+- Real AI answers with real customer texts, and more than one example
 - Real audio and photos of receipts
 - Sending tasks to real Trello or Notion accounts
 - Docker

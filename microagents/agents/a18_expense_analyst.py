@@ -72,7 +72,7 @@ class ExpenseAnalyst(Agent):
     instructions = """
 You explain the result of an expense check to a finance person.
 - Totals and flags were calculated by the system and are final. Do not calculate, change or add any.
-- One polite, neutral question for each flagged row. There may be a good reason. Never accuse anyone.
+- questions: exactly one for every line under FLAGGED ROWS, also for possible duplicates and missing categories. Copy the row name exactly, such as CSV 3. The question is polite, neutral and about the reason. There may be a good reason. Never accuse anyone.
 - main_point: one or two sentences."""
     OCR = "You read a photo of a receipt. Give the shop, date, final total and currency exactly as printed. When something is not readable, leave it empty and set readable to false if the total is unclear. Never guess a digit."
     CAT = "You put expenses into one of the allowed categories, using the vendor and the description. Use exactly the allowed names. When unsure, leave the category empty."
@@ -167,9 +167,13 @@ You explain the result of an expense check to a finance person.
 
     def check(self, inp, prep, out, ctx):
         ok = {r["row"] for r in prep.facts["rows"] if r["flags"]}
-        out.questions = [q for q in out.questions if q.row in ok]
-        if ok - {q.row for q in out.questions}:
-            ctx.warn("Some flagged rows have no question.")
+        numbered = {re.sub(r"\D", "", k): k for k in ok}
+        by = {}
+        for q in out.questions:
+            row = q.row if q.row in ok else numbered.get(re.sub(r"\D", "", q.row)) if len(numbered) == len(ok) else None
+            if row and q.question.strip():
+                by.setdefault(row, q.question)
+        out.questions = [Question(row=r["row"], question=by.get(r["row"]) or f"Could you help us with this expense at {r['vendor'] or 'an unknown shop'}? Our check says: {'; '.join(r['flags'])}.") for r in prep.facts["rows"] if r["flags"]]
         return out
 
     def report(self, inp, prep, out):

@@ -12,6 +12,22 @@ from .errors import AgentError
 DROP = {"title", "default", "minLength", "maxLength", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "minItems", "maxItems", "pattern", "format"}
 
 
+def limits(node: dict) -> str:
+    """The limits in words. Strict mode does not take all of them, so the AI must read them."""
+    def span(lo, hi, unit):
+        if lo is not None and lo == hi:
+            return f"exactly {lo}{unit}"
+        return " and ".join(x for x in (f"at least {lo}{unit}" if lo else "", f"at most {hi}{unit}" if hi is not None else "") if x)
+
+    if node.get("type") == "array":
+        return span(node.get("minItems"), node.get("maxItems"), " items")
+    if node.get("type") == "string":
+        return span(node.get("minLength"), node.get("maxLength"), " characters")
+    if "minimum" in node and "maximum" in node:
+        return f"from {node['minimum']} to {node['maximum']}"
+    return ""
+
+
 def strict_schema(model: type[BaseModel]) -> dict:
     """Pydantic schema in the subset strict mode takes. The dropped limits are still checked locally."""
 
@@ -21,6 +37,8 @@ def strict_schema(model: type[BaseModel]) -> dict:
         if not isinstance(node, dict):
             return node
         out = {k: walk(v, k in ("properties", "$defs")) for k, v in node.items() if in_props or k not in DROP}
+        if not in_props and (rule := limits(node)):
+            out["description"] = f"{out['description']}. Give {rule}" if out.get("description") else f"Give {rule}"
         if not in_props and out.get("type") == "object":
             out["additionalProperties"] = False
             out["required"] = list(out.get("properties", {}))
@@ -132,7 +150,19 @@ class MockProvider:
 
 def parse(text: str, schema: type[BaseModel]) -> BaseModel:
     t = re.sub(r"^```(?:json)?\s*|\s*```$", "", (text or "").strip())
-    return schema.model_validate_json(t)
+    try:
+        return schema.model_validate_json(t)
+    except ValidationError as e:
+        errors = e.errors()
+        if any(x["type"] != "too_long" for x in errors):
+            raise
+        data = json.loads(t)  # only lists with extra items: keep the first ones
+        for x in errors:
+            node = data
+            for k in x["loc"]:
+                node = node[k]
+            del node[x["ctx"]["max_length"]:]
+        return schema.model_validate(data)
 
 
 def short_errors(e: ValidationError) -> str:

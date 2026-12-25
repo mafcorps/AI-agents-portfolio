@@ -2,7 +2,7 @@
 
 **Finds what is missing in a Google Business Profile and writes the improvements.**
 
-Status: **development complete, tested with simulated AI. Not tested with the real AI yet.**
+Status: **development complete, tested with simulated AI. The first run with the real AI failed. Repaired, but not tested again yet.** Not ready for customers.
 
 ## The problem
 

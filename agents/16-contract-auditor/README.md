@@ -2,7 +2,7 @@
 
 **Shows risky clauses, deadlines and penalties with the page and exact words.**
 
-Status: **development complete, tested with simulated AI. Not tested with the real AI yet.**
+Status: **development complete, tested with simulated AI. One run with the real AI worked, with version 1.0.0.** Not ready for customers.
 
 ## The problem
 

@@ -8,10 +8,10 @@ from ..core.errors import AgentError
 from ..core.text import bullets, norm, squash, table
 
 TOPICS = {
-    "Automatic renewal": r"renew\w*|renova\w+|verleng\w*|prorrog\w+", "Notice period": r"notice|aviso|pr[eé].?aviso|opzeg\w*|termination|den[uú]ncia", "Price changes": r"price (increase|change)|index\w+|revis[aã]o de pre[cç]o|prijs\w*",
+    "Automatic renewal": r"renew\w*|renova\w+|verleng\w*|prorrog\w+", "Notice period": r"notice|aviso|pr[eé].?aviso|opzeg\w*|termination|den[uú]ncia", "Price changes": r"price (increase|change)|(change|increase|raise|adjust)\w* (the |its |our )?(price|fee|rate)s?|index\w+|revis[aã]o de pre[cç]o|prijs\w*",
     "Late payment": r"late payment|overdue|interest|juros|mora|rente", "Limit of liability": r"liab\w+|responsabilidade|aansprakelijk\w*", "Confidentiality": r"confidential\w*|confidencial\w*|geheimhoud\w*",
     "Data protection": r"gdpr|personal data|data protection|rgpd|dados pessoais|avg|persoonsgegevens", "Ownership of work": r"intellectual property|copyright|propriedade intelectual|direitos de autor|intellectue\w+",
-    "Governing law": r"governing law|jurisdiction|lei aplic[aá]vel|foro|toepasselijk recht"}
+    "Governing law": r"governing law|law applies|laws? of|governed by|recht van toepassing|jurisdiction|lei aplic[aá]vel|foro|toepasselijk recht"}
 
 
 def locate(quote: str, pages: list[str]) -> int | None:
@@ -130,6 +130,9 @@ You help someone without legal training to read a contract from their side.
         out.risks, places = [r for r, _ in risks], [p for _, p in risks]
         out.deadlines = [d for d, p in dl if p]
         prep.facts["risk_pages"], prep.facts["deadline_pages"] = places, [p for _, p in dl if p]
+        covered = {"renewal": "Automatic renewal", "notice": "Notice period", "price": "Price changes", "liability": "Limit of liability", "ownership": "Ownership of work", "data": "Data protection", "law": "Governing law"}
+        found = {covered.get(r.kind) for r, _ in risks}
+        prep.facts["topics_not_mentioned"] = [t for t in prep.facts["topics_not_mentioned"] if t not in found]
         for r, p in risks:
             ctx.cite(r.quote, f"Page {p}")
         if gone:

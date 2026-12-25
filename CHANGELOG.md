@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 - 25 December 2026, branch `develop`
+
+Repairs after the first run with the real AI. Details are in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+
+- The AI now sees the limits of every list. Agent 04 failed without them
+- 05 no longer uses facts about another company with a similar name
+- 18 always gives a question for each flagged expense
+- 16 no longer calls a topic missing when a clause about it was found
+- 08, 11 and 17 have better instructions or examples
+
 ## 1.0.0 - 24 December 2026, branch `develop`
 
 **Added**

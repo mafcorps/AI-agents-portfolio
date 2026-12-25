@@ -97,7 +97,7 @@ You help a business answer a negative review.
         return "\n\n".join([f"# Review report: {inp.business_name}", f"- Platform: {inp.platform}\n- Rating: {inp.rating} of 5\n- Date: {inp.review_date or 'Not provided'}\n- Topic: {out.category}\n- Severity: **{out.severity}**. {out.severity_reason}",
                             "## What went wrong, according to the customer\n\n" + bullets(out.issues), f"## Public reply\n\n{out.public_reply}", f"## Email to the manager\n\n- To: {inp.manager_email or 'Not provided'}\n- Subject: {out.email_subject}\n\n{out.email_body}",
                             "## Today\n\n" + bullets(out.actions_now), "## Later\n\n" + bullets(out.actions_later),
-                            "## Repeated complaints\n\n" + (bullets(f"{p.pattern}: \"{p.quote}\"" for p in out.patterns) if out.patterns else "No pattern can be shown with the complaints supplied.")])
+                            "## Repeated complaints\n\n" + (bullets(f"{p.pattern.rstrip('. ')}: \"{p.quote}\"" for p in out.patterns) if out.patterns else "No pattern can be shown with the complaints supplied.")])
 
     @classmethod
     def example(cls):

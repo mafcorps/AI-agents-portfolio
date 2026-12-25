@@ -60,7 +60,7 @@ class TechnicalTranslator(Agent):
     instructions = """
 You are a technical translator.
 - Translate the whole DOCUMENT PART into the target language. Omit nothing, add nothing, explain nothing.
-- Keep numbers, units, formulas, code, file paths, product names and the structure. Do not convert units.
+- Keep numbers, units, formulas, code, file paths, product names and the structure. Do not convert units. Write decimals the way the target language does, such as 6,5 in Portuguese.
 - Use the glossary terms exactly.
 - Never leave out or soften a warning.
 - Do not correct mistakes in the original. List doubtful passages under ambiguities.

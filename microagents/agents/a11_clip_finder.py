@@ -142,17 +142,41 @@ You are an editor of short vertical videos.
     def report(self, inp, prep, out):
         t = prep.facts["timing"]
         when = lambda r: f"{r['start']} to {r['end']}" if r["start"] else "No times in the transcript"
+        if not out.clips:
+            return f"# Clips from {inp.video_title}\n\n**No good clip was found.** No part of this transcript was strong and complete enough on its own, or the parts had the wrong length."
         o = [f"# Clips from {inp.video_title}", table(["#", "Time", "Seconds", "Score", "Topic"], [[n, when(r), r["seconds"], r["score"], c.topic] for n, (c, r) in enumerate(zip(out.clips, t), 1)])]
         for n, (c, r) in enumerate(zip(out.clips, t), 1):
             o.append(f"## {n}. {c.hook_text}\n\n- Time: {when(r)}\n- Starts with: \"{c.opening_line}\"\n- Ends with: \"{r['last_sentence']}\"\n- Why: {c.why}\n- Description: {c.description} {' '.join(c.hashtags)}\n- Editing: {c.edit_note}\n- Check: {'; '.join(c.claims_to_check) or 'nothing'}")
         return "\n\n".join(o)
 
+    TALK = (
+        "We opened our cafe three years ago, and in the first year we threw away a lot of food every single day.",
+        "I thought that was normal. Every cafe has some waste, right? Then I started to write it down in a notebook.",
+        "After one week I saw the problem. Almost everything we threw away was soup and cake.",
+        "So we changed one thing. We stopped making soup in the morning and started making it at eleven, in two small pots.",
+        "That was it. The second pot only goes on if the first one is half empty before twelve.",
+        "If you own a cafe, do this for one week. Write down everything you throw away, and only then change your menu.",
+        "Now, people often ask me about prices, because that is the scary part.",
+        "For two years I did not raise my coffee price, because I was afraid that my regular customers would leave.",
+        "Then the price of milk went up again, and I had to do it. I put a small sign on the counter and explained why.",
+        "Do you know how many people complained? Two. And both of them were back the next morning.",
+        "I learned that customers do not hate a higher price. They hate a surprise.",
+        "So tell them before it happens, tell them why, and look them in the eye when you say it.",
+        "What else can I tell you? We also painted the wall, which took much longer than we planned.",
+        "My brother chose the colour and we are still talking about it.",
+        "The last thing is about quiet days. Tuesday was always empty, and I wanted to close.",
+        "Instead I asked the knitting group next door if they needed a table. Now they come every Tuesday with twelve people.",
+        "I did not need an advert. I needed to ask one question to the people next door.",
+        "So before you spend money on marketing, talk to the ten people closest to your shop.",
+        "Thank you for listening, and see you in the next video.",
+    )
+
     @classmethod
     def example(cls):
-        t = "\n".join(f"00:{i // 6:02d}:{i % 6 * 10:02d} Sentence {i} explains one small thing about running a cafe and saving money." for i in range(24))
+        t = "\n".join(f"00:{i * 8 // 60:02d}:{i * 8 % 60:02d} {x}" for i, x in enumerate(cls.TALK))
         return dict(video_title="How we run a cafe", target_audience="Cafe owners", transcript=t, clips=3)
 
     @classmethod
     def sample_output(cls, system, user, schema):
-        c = lambda a, b, s: dict(first_segment=a, last_segment=b, opening_line=f"Sentence {a - 1} explains one small thing", hook_text="One small thing", topic="Savings", why="Clear", clarity=s, interest=s, ending=s, description="A tip.", hashtags=["#cafe"], edit_note="Cut pauses", claims_to_check=[])
-        return dict(clips=[c(1, 3, 5), c(3, 5, 4), c(8, 11, 4), c(20, 99, 3)])
+        c = lambda a, b, s: dict(first_segment=a, last_segment=b, opening_line=" ".join(cls.TALK[a - 1].split()[:7]), hook_text="One small thing", topic="Savings", why="Clear", clarity=s, interest=s, ending=s, description="A tip.", hashtags=["#cafe"], edit_note="Cut pauses", claims_to_check=[])
+        return dict(clips=[c(1, 3, 5), c(3, 5, 4), c(8, 11, 4), c(19, 99, 3)])

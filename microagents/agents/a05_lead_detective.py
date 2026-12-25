@@ -1,3 +1,4 @@
+import re
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
@@ -5,6 +6,8 @@ from pydantic import BaseModel, Field
 from ..core.contract import Agent, AgentInput, Prepared
 from ..core.errors import AgentError
 from ..core.text import bullets, norm, quote_in, table, words
+
+DOUBT = re.compile(r"\b(search results?|(could ?n.t|unable to|not able to|wasn.t able to) (verify|confirm)|same organi[sz]ation)\b", re.I)
 
 
 class Input(AgentInput):
@@ -55,7 +58,8 @@ You research a company before a first sales contact.
 - A pain point with a quote is supported. Without a quote it is a hypothesis: leave quote and url empty. Having none is a valid answer.
 - Never say you saw a LinkedIn profile. Never write about the private life of a person.
 - Connection request: at most 300 characters and no sales pitch. First message: at most 120 words, starts from a real fact and ends with the call to action exactly as written. Follow-up: at most 80 words, no pressure.
-- If the results may be about another company, answer "unsure" or "no" and keep the messages neutral."""
+- If the results may be about another company, answer "unsure" or "no" and leave facts and pain_points empty. Do not describe other companies as if they were this one.
+- The messages are read by the contact. Never mention searching, results, verifying or doubt about who they are. Without a real fact, say in one sentence what we sell and why it can help their kind of company."""
 
     def prepare(self, inp, ctx):
         place = f" {inp.location}" if inp.location else ""
@@ -75,6 +79,10 @@ You research a company before a first sales contact.
         by = prep.facts.pop("_by_url")
         real = lambda q, u: u in by and quote_in(q, by[u])
         kept = [f for f in out.facts if real(f.quote, f.url)]
+        if out.same_company != "yes":
+            if out.facts or out.pain_points:
+                ctx.warn("Facts were left out, because they may be about another company.")
+            out.facts, out.pain_points, kept = [], [], []
         if len(kept) < len(out.facts):
             ctx.warn(f"{len(out.facts) - len(kept)} fact(s) without a real source were removed.")
         out.facts = kept
@@ -93,6 +101,8 @@ You research a company before a first sales contact.
             size = len(text) if unit == "characters" else words(text)
             if size > n:
                 ctx.warn(f"The {label} has {size} {unit}. The limit is {n}.")
+        if DOUBT.search(" ".join((out.connection_request, out.first_message, out.follow_up))):
+            ctx.need_review("A message talks about our research. Rewrite that sentence before sending")
         if norm(inp.call_to_action) not in norm(out.first_message):
             ctx.warn("The first message does not contain the exact call to action.")
         if out.same_company != "yes":

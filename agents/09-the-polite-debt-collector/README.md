@@ -2,7 +2,7 @@
 
 **Finds overdue invoices and drafts a fitting reminder for each.**
 
-Status: **development complete, tested with simulated AI. Not tested with the real AI yet.** Next step after that: direct connection to accounting software.
+Status: **development complete, tested with simulated AI. One run with the real AI worked, with version 1.0.0.** Not ready for customers. Next step after that: direct connection to accounting software.
 
 ## The problem
 

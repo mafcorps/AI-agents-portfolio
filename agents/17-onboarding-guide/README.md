@@ -2,7 +2,7 @@
 
 **Plans the first week from your handbook and answers questions with the source.**
 
-Status: **development complete, tested with simulated AI. Not tested with the real AI yet.**
+Status: **development complete, tested with simulated AI. One run with the real AI worked, with version 1.0.0.** Not ready for customers.
 
 ## The problem
 

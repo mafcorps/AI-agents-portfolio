@@ -35,6 +35,15 @@ def resolve_deadline(phrase: str, meeting: date) -> date | None:
             return got if y or got >= meeting else date(meeting.year + 1, mo, d)
     except ValueError:
         return None
+    m = re.search(r"\b(?:dia|the|op de|de) (\d{1,2})(?:st|nd|rd|th|e)?\b(?! (?:dias|days|dagen|horas|euros?))", p)
+    if m:
+        try:
+            got = meeting.replace(day=int(m[1]))
+            if got < meeting:
+                got = got.replace(year=got.year + got.month // 12, month=got.month % 12 + 1)
+            return got
+        except ValueError:
+            return None
     if re.search(r"\b(day after tomorrow|depois de amanhã|overmorgen)\b", p):
         return meeting + timedelta(2)
     if re.search(r"\b(tomorrow|amanhã|morgen)\b", p):

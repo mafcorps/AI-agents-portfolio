@@ -60,7 +60,7 @@ class Post(BaseModel):
 
 
 class Output(BaseModel):
-    profile_description: str = Field(description="Ready to paste in the Google profile. 250 to 750 characters")
+    profile_description: str = Field(description="Ready to paste in the Google profile. 120 to 750 characters")
     findings: Annotated[list[str], Field(min_length=2, max_length=8)]
     keywords: Annotated[list[str], Field(min_length=10, max_length=10)]
     review_themes: list[Theme] = Field(description="Empty when there are no reviews")
@@ -79,8 +79,8 @@ class LocalSeo(Agent):
     instructions = """
 You are a local search consultant for small businesses.
 - You have not opened the profile or the website. Judge only what was supplied.
-- Findings: concrete gaps first. Items under "Missing" were checked and are absent. Items under "Not checked" are unknown: never call them missing, only ask to check them. Read the profile text too, for example a day without hours or a link that goes to the wrong place.
-- profile_description: the finished text for the profile, 250 to 750 characters, first what the business is and where. Only supplied facts. No links, phone numbers, prices or offers, because Google does not want them there.
+- Findings: concrete gaps first. Items under "Missing" were checked and are absent. Items under "Not checked" are unknown: never call them missing, only ask to check them. Read the profile text too, for example a day without hours, such as Sunday, or a link that goes to the wrong place.
+- profile_description: the finished text for the profile, 120 to 750 characters, first what the business is and where. Only facts you were given. With few facts keep it short: never say the same thing twice, name the place once. No links, phone numbers, prices or offers, because Google does not want them there.
 - Give exactly 10 keywords, 3 reply templates, 4 posts and 5 things to measure.
 - Keywords: ten really different searches: the type of business, single products or services, the area, the occasion and the need. The street name at most once, and never the same words in another order. What a customer would really type. No search volumes or ranking claims.
 - Review themes need a quote copied from a review. Without reviews, leave the list empty.

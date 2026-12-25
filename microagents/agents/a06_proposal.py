@@ -43,7 +43,7 @@ class Output(BaseModel):
     scope: Annotated[list[str], Field(min_length=1, max_length=12)]
     out_of_scope: list[str]
     deliverables: Annotated[list[Deliverable], Field(min_length=1, max_length=15)]
-    milestones: list[str]
+    milestones: Annotated[list[str], Field(min_length=2, max_length=6)]
     next_steps: Annotated[list[str], Field(min_length=1, max_length=6)]
     internal: Internal
 
@@ -59,6 +59,8 @@ You write commercial proposals for small companies.
 - Never turn the date the client wants into a commitment.
 - Advertising budgets and costs of third parties are not included unless the company says so. Put them out of scope.
 - Everything outside "internal" is read by the client. Speak to them directly, with confidence and in plain words. Never mention the briefing, what was or was not supplied, missing information, or services they did not ask for.
+- client_needs: only needs that this proposal answers. What we do not do goes in out_of_scope, in a friendly tone, with what the client can do instead when that is obvious. A date the client wants goes in next_steps as something to agree on together.
+- Never offer what is out of scope under solution, scope or deliverables. milestones: at least two steps, without dates.
 - Doubts, gaps and conflicts, such as a date we cannot promise, go only in "internal".
 - "internal" is for the seller only: be frank about gaps and risks."""
 

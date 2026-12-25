@@ -71,8 +71,9 @@ You help a small team answer new enquiries.
 - Never guess the budget. Do not calculate scores: the system does it.
 - Do not judge a person by name, spelling, language or nationality.
 - A contradiction is an answer that says one thing while the message says another. An answer marked unknown is never a contradiction.
+- Check every answer against the message, one by one: budget, timeline, role and fit.
 - Up to 3 questions, for what is still unknown.
-- First reply: at most 100 words, specific and friendly, no prices or promises that were not supplied."""
+- First reply: at most 100 words, specific and friendly, no prices or promises that were not supplied. Do not repeat private things, such as who in the family decides about money, and do not mention contradictions. End with one easy question about the job itself."""
 
     def prepare(self, inp, ctx):
         spam = [w for w, bad in (("many links", len(URL.findall(inp.message)) > 2), ("typical spam words", bool(re.search(r"\b(crypto investment|backlinks?|guest post|casino|viagra|seo ranking first page)\b", inp.message, re.I))),

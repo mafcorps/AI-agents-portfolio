@@ -1,4 +1,5 @@
 import hashlib
+from datetime import timedelta
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
@@ -64,7 +65,7 @@ You look for signs that a company needs a specific product now.
             for r in ctx.search(q, time_range=inp.period, max_results=8, **kw):
                 found.setdefault(r["url"], r)
         res = list(found.values())[:18]
-        info = self.lines(target=inp.target, location=inp.location, we_sell=inp.product_service, problem_we_solve=inp.problem_solved, period=f"last {inp.period}")
+        info = self.lines(target=inp.target, location=inp.location, we_sell=inp.product_service, problem_we_solve=inp.problem_solved, period=f"from {(ctx.today - timedelta({'week': 7, 'month': 31, 'year': 366}[inp.period])).isoformat()} to {ctx.today.isoformat()}")
         text = "\n\n".join(f"RESULT {r['url']}\n{r['title']} ({r['date'] or 'no date'})\n{r['content'][:1500]}" for r in res)
         if not res:
             ctx.warn("The search found nothing in this period.")

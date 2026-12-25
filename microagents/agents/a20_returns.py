@@ -11,6 +11,8 @@ DEFECT = re.compile(r"\b(broken|broke|damaged|defect\w*|faulty|doesn'?t work|doe
 SAFETY = re.compile(r"\b(injur\w+|burn\w*|fire|smoke|shock|hospital|allerg\w+|exploded|feri\w+|queim\w+|fogo|fumo|choque|rook|gewond)\b", re.I)
 LEGAL = re.compile(r"\b(lawyer|consumer (authority|rights)|chargeback|court|sue|advogad\w+|deco|livro de reclama\w+|tribunal|advocaat|consumentenbond)\b", re.I)
 
+STOP = re.compile(r"\b(stop using|do not use|don.t use|n[aã]o (use|utilize|volte)|deixe de|pare de|niet (meer |verder )?(gebruik\w*|te gebruiken)|gebruik .{0,40}niet|stop met|no (use|utilice)|n.utilisez|nicht (mehr |weiter )?(benutzen|verwenden))\b", re.I)
+
 
 class Input(AgentInput):
     shop_name: str = Field(min_length=2, max_length=200)
@@ -45,6 +47,7 @@ You write the reply to a return request. The decision was made by fixed rules an
 - ELIGIBLE: confirm that the item can come back and say that the instructions follow below. Do not write the address: the system adds it.
 - NEEDS_REVIEW: thank the customer and say a colleague will look at it. Do not say yes or no.
 - NOT_ELIGIBLE: explain the reason kindly and invite the customer to reply if something was missed. Never say or suggest that they have no legal rights.
+- When the reasons mention a safety problem, the reply also asks the customer to stop using the item, to unplug it if it has a plug, and to keep it.
 - Never promise a refund, an amount, a replacement or a date.
 - At most 110 words. List contradictions between the form and the customer message."""
 
@@ -102,6 +105,9 @@ You write the reply to a return request. The decision was made by fixed rules an
         if d == "NOT_ELIGIBLE" and re.search(r"\b(no (legal )?rights?|sem direito|geen recht\w*)\b", r, re.I):
             ctx.warn("The reply talks about legal rights. Remove that sentence.")
             ctx.need_review("The reply talks about legal rights")
+        if any("safety" in x for x in prep.facts["reasons"]) and not STOP.search(r):
+            ctx.warn("The reply does not ask the customer to stop using the item. Add that sentence.")
+            ctx.need_review("The reply misses the safety advice")
         if words(r) > 120:
             ctx.warn("The reply is longer than 110 words.")
         if out.contradictions:

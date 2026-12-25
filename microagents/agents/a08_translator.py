@@ -1,4 +1,5 @@
 import re
+from decimal import Decimal
 from collections import Counter
 from typing import Literal
 
@@ -75,13 +76,18 @@ You are a technical translator.
 
     def generate(self, inp, prep, ctx):
         gl = "\n".join(f"{t.source} = {t.target}" for t in inp.glossary) or "None"
-        info = self.lines(source_language=inp.source_language, target_language=inp.target_language, industry=inp.industry, specialisation=inp.specialisation, style=inp.style, requests=inp.additional_instructions)
+        info = self.lines(source_language=inp.source_language, target_language="European Portuguese, as in Portugal" if inp.target_language == "Portuguese" else inp.target_language, industry=inp.industry, specialisation=inp.specialisation, style=inp.style, requests=inp.additional_instructions)
         texts, terms, amb, mismatch = [], {}, [], False
         for n, part in enumerate(chunks(prep.content, self.PART), 1):
             r = ctx.ask(self.system(inp, ctx), f"<input>\n{self.fence(info)}\n\nGLOSSARY\n{self.fence(gl)}\n\nDOCUMENT PART {n}\n{self.fence(part)}\n</input>", Part)
             a, b = Counter(numbers(part)), Counter(numbers(r.translation))
-            if a != b:
-                lost, new = list((a - b).elements()), list((b - a).elements())
+            lost, new = list((a - b).elements()), list((b - a).elements())
+            for x in list(new):  # 1,500 in English is 1.500 in Portuguese: the same number
+                same = next((y for y in lost if Decimal(y) in (Decimal(x) * 1000, Decimal(x) / 1000) and re.search(r"\d[.,]\d{3}\b", r.translation + part)), None)
+                if same:
+                    lost.remove(same)
+                    new.remove(x)
+            if lost or new:
                 ctx.warn(f"Part {n}: check the numbers. Missing: {', '.join(lost) or 'none'}. New: {', '.join(new) or 'none'}.")
                 ctx.need_review("Numbers differ between the original and the translation")
             if len(r.translation) < len(part) * 0.45 and inp.target_language not in ("Chinese", "Japanese"):

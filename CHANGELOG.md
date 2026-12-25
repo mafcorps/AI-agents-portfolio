@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.1 - 25 December 2026, branch `develop`
+
+Repairs after the 20 harder trials with the real AI. All 20 answered. 11 answers had something a customer would not accept.
+
+- Portuguese always means European Portuguese. 08 had answered in Brazilian Portuguese
+- 09 gives the AI amounts, dates and days in the language of the reader. It had written "7 days overdue" in a Portuguese email
+- 14 did not see the hidden order in a CV. The search for hidden orders now knows more sentences
+- 10 keeps health details out of the public reply. 20 checks that a dangerous item gets safety advice
+- 12 searched the wrong year. It now gets real dates
+- 15 understands "day 30". 08 knows that 1,500 and 1.500 can be the same number
+- 02 may use safe general knowledge, because the scripts had no content. New list of questions for the owner
+- 03, 04, 05, 06, 13 and 17 have better instructions
+- Fixed reasons and answers are also in Portuguese and Dutch
+
 ## 1.2.0 - 25 December 2026, branch `develop`
 
 A review of all 20 real answers, as if a customer had paid for them, and the first run about a real business. The repairs pass the simulated tests. They still need a run with the real AI.

@@ -1,15 +1,15 @@
 # Test report
 
-Date: 25 December 2026, version 1.2.0. Python 3.13 on Linux, n8n 2.50.20.
+Date: 25 December 2026, version 1.2.1. Python 3.13 on Linux, n8n 2.50.20.
 
-**Everything passes with simulated AI. Version 1.1.0 gave 20 useful answers with the real AI, with one made-up example each. Version 1.2.0 was not yet run with the real AI.** Nothing was tested with a real customer.
+**Everything passes with simulated AI. Version 1.1.0 gave 20 useful answers with the real AI, with one made-up example each. Version 1.2.0 answered 20 harder trials, and 11 of those answers were not good enough to sell. Version 1.2.1 repairs them and was not yet run with the real AI.** Nothing was tested with a real customer.
 
 ## Results
 
 | Test | Result | Kind |
 | --- | --- | --- |
-| Automated tests | 879 passed, 0 failed, 20 skipped | Simulated |
-| Code used by the tests | 97% of 2,947 statements | Simulated |
+| Automated tests | 903 passed, 0 failed, 20 skipped | Simulated |
+| Code used by the tests | 97% of 3,002 statements | Simulated |
 | Installation in a clean environment, then all tests | Passed | Simulated |
 | The 20 example inputs from the command line | 20 of 20 | Simulated |
 | Standalone workflows in n8n, version 1.0.0 | 20 of 20. Every form field reached the AI | n8n was real, the AI was simulated |
@@ -20,7 +20,7 @@ Date: 25 December 2026, version 1.2.0. Python 3.13 on Linux, n8n 2.50.20.
 | First run with the real AI, version 1.0.0 | 19 of 20 answered, 04 failed | Real |
 | Second run with the real AI, version 1.1.0 | 20 of 20 answered | Real |
 | Agent 04 with the public facts of a real cafe, version 1.1.0 | Answered, invented nothing, but not good enough to hand over | Real |
-| The 20 harder inputs in `trials/`, version 1.2.0 | 20 of 20 ran | Simulated |
+| The 20 harder inputs in `trials/`, version 1.2.0 | 20 of 20 answered, 9 good after a person reads them, 11 not good enough. Cost: 0.11 USD | Real |
 
 The 20 skipped tests are the ones that need real keys, one for each agent.
 
@@ -55,7 +55,7 @@ The second run on the same day, with version 1.1.0, confirmed all of these repai
 
 ## Not tested
 
-- Version 1.2.0 with the real AI
+- Version 1.2.1 with the real AI
 - Real AI answers with real customer texts, and more than one example
 - Real audio and photos of receipts
 - Sending tasks to real Trello or Notion accounts

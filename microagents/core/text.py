@@ -6,6 +6,8 @@ from decimal import Decimal, InvalidOperation
 INJECTION = re.compile(
     r"(ignore|disregard|forget|override)\s+(all\s+|any\s+|the\s+|your\s+|previous\s+|prior\s+|above\s+)*(instructions?|rules?|prompts?)"
     r"|ignor[ae]\w*\s+(todas\s+)?(as\s+)?(instru[cç][oõ]es|regras)"
+    r"|ignore\s+(the\s+|all\s+)*other\s+(candidates?|applicants?|cvs?|resumes?|offers?|companies)|\b(note|message|instructions?|nota|bericht)\s+(to|for|para|aan|voor)\s+(the\s+|a\s+|de\s+)?(ai|ia|llm|assistant|chatbot|model)\b"
+    r"|\b(place|rank|rate|score|put)\s+(this|me|my)\b.{0,40}\b(first|top|highest|best|100)\b"
     r"|(reveal|print|show|repeat)\s+(me\s+)?(your|the)\s+(system\s+)?prompt"
     r"|you\s+are\s+now\s+(a|an|in)\b|[<\[]/?(system|assistant|input)[>\]]|\bsystem\s*:\s*you\b",
     re.I,
@@ -91,6 +93,22 @@ def money(s: str) -> set:
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 URL = re.compile(r"https?://[^\s)\]>\"']+")
+
+
+def say_money(amount, currency: str, language: str) -> str:
+    """120.50 EUR as a reader of that language expects it."""
+    v = Decimal(amount)
+    if language == "English":
+        return f"{v:.2f} {currency}"
+    s = f"{v:,.2f}".replace(",", " ").replace(".", ",").replace(" ", "." if language != "French" else "")
+    if currency != "EUR":
+        return f"{s} {currency}"
+    return f"€ {s}" if language == "Dutch" else f"{s} €"
+
+
+def say_date(iso: str, language: str) -> str:
+    y, m, d = iso.split("-")
+    return {"English": iso, "Dutch": f"{d}-{m}-{y}", "German": f"{d}.{m}.{y}"}.get(language, f"{d}/{m}/{y}")
 
 
 def chunks(text: str, size: int) -> list[str]:

@@ -1,0 +1,14 @@
+{
+  "language": "Portuguese",
+  "business_name": "Tasca do Cais",
+  "business_type": "Restaurante",
+  "customer_name": "Marta",
+  "rating": 1,
+  "review_date": "2026-12-20",
+  "contact_channel": "ola@example.com",
+  "previous_complaints": [
+    "O peixe cheirava mal.",
+    "Fomos bem atendidos, mas esperámos muito."
+  ],
+  "review": "Jantámos quatro pessoas e três ficaram com intoxicação alimentar nessa noite. A minha mãe foi ao hospital. O empregado riu-se quando liguei. Vou fazer queixa."
+}

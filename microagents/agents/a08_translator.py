@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
 from ..core.contract import Agent, AgentInput, FileInput, Prepared
+from ..core.labels import translate
 from ..core.text import bullets, chunks, norm, numbers, table
 
 Lang = Literal["English", "Portuguese", "Spanish", "French", "German", "Italian", "Dutch", "Chinese", "Japanese"]
@@ -98,8 +99,13 @@ You are a technical translator.
         return Output(translation="\n\n".join(texts), terms=list(terms.values()), ambiguities=amb)
 
     def report(self, inp, prep, out):
-        return "\n\n".join([f"# Translation into {inp.target_language}", out.translation, "---", "## Terms\n\n" + table(["Original", "Translation"], [[t.original, t.translated] for t in out.terms]), "## Passages to check\n\n" + bullets(out.ambiguities),
+        return "\n\n".join([f"# Translation into {inp.target_language}", out.translation, "---", "## Term list\n\n" + table(["Original", "Translation"], [[t.original, t.translated] for t in out.terms]), "## Passages to check\n\n" + bullets(out.ambiguities),
                             "This is not a certified translation."])
+
+    def localise(self, report, language):
+        """The translated document itself must stay exactly as it is."""
+        doc, line, notes = report.rpartition("\n\n---\n\n")
+        return doc + line + translate(notes, language)
 
     @classmethod
     def example(cls):

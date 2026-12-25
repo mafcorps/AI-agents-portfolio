@@ -1,0 +1,16 @@
+{
+  "language": "English",
+  "business_name": "The Story Café",
+  "location": "Appelstraat 175, The Hague",
+  "category": "Café",
+  "services": "Coffee and concept store",
+  "profile_details": "Rating 4.9 from 42 reviews. Hours 08:00-17:00, Saturday 08:00-18:00. No phone number on the profile. The website link goes to Instagram.",
+  "has": [
+    "address",
+    "opening_hours"
+  ],
+  "missing": [
+    "phone",
+    "website"
+  ]
+}

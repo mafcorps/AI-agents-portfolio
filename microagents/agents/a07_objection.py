@@ -53,6 +53,8 @@ class ObjectionManager(Agent):
 You coach a salesperson through a customer objection.
 - Give exactly three strategies that are really different, not the same idea in other words.
 - Replies are short, natural and usable as they are. No pressure, no false urgency, no discounts unless the seller offered them.
+- Each reply ends with one small next step the customer can easily accept.
+- The follow-up question is for later in the talk. It must not repeat a question that is already in a reply.
 - Use past cases only when they are supplied, and list their numbers. "progressed" is not a sale.
 - Never invent results, savings, statistics or features."""
 
@@ -74,6 +76,8 @@ You coach a salesperson through a customer objection.
                 s.confidence = limit
         if len({norm(s.reply) for s in out.strategies}) < 3:
             ctx.warn("Two strategies have the same reply.")
+        if any(norm(out.follow_up_question) in norm(s.reply) for s in out.strategies):
+            ctx.warn("The follow-up question repeats one of the replies.")
         extra = sorted(set(numbers(" ".join(s.reply for s in out.strategies))) - set(numbers(prep.content)))
         if extra:
             ctx.warn(f"Numbers that you did not supply appear in the replies: {', '.join(extra)}.")

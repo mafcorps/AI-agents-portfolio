@@ -13,6 +13,7 @@ from . import costs
 from .config import Settings
 from .errors import AgentError
 from .files import MAX_BYTES, read_pdf, read_text
+from .labels import translate
 from .llm import MockProvider, OpenAIProvider, parse, short_errors
 from .runlog import RunLog
 from .search import MockSearch, Reader, TavilySearch
@@ -191,7 +192,7 @@ class Agent:
     id: ClassVar[str]
     name: ClassVar[str]
     tagline: ClassVar[str]
-    version: ClassVar[str] = "1.1.0"
+    version: ClassVar[str] = "1.2.0"
     Input: ClassVar[type[AgentInput]]
     Output: ClassVar[type[BaseModel]]
     instructions: ClassVar[str]
@@ -209,6 +210,10 @@ class Agent:
 
     def report(self, inp, prep: Prepared, out) -> str:
         raise NotImplementedError
+
+    def localise(self, report: str, language: str) -> str:
+        """Titles and labels in the language of the result."""
+        return translate(report, language)
 
     @classmethod
     def example(cls) -> dict:
@@ -258,7 +263,7 @@ class Agent:
             if self.always_review:
                 ctx.need_review(self.always_review)
             result = {**{k: v for k, v in prep.facts.items() if not k.startswith("_")}, **(out.model_dump(mode="json") if out is not None else {})}
-            res = RunResult(**base, status="needs_review" if ctx.review else "ok", result=result, report_markdown=self.report(inp, prep, out).strip(),
+            res = RunResult(**base, status="needs_review" if ctx.review else "ok", result=result, report_markdown=self.localise(self.report(inp, prep, out).strip(), inp.language),
                             evidence=ctx.evidence, warnings=ctx.warnings, human_review=HumanReview(required=True, reasons=ctx.review or ["Every result is a draft"]))
             if settings.mode == "mock":
                 res.report_markdown = "> Simulated result. No AI was used.\n\n" + res.report_markdown

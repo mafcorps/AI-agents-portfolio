@@ -12,7 +12,8 @@ Made for: restaurants, salons, shops and trades.
 
 ## Features
 
-- Completeness score from fixed rules
+- Separates what is missing from what nobody checked
+- A profile description ready to paste
 - 10 search terms, 4 posts and 3 reply templates
 - Review themes only with a real quote
 
@@ -43,7 +44,8 @@ Code: [`microagents/agents/a04_local_seo.py`](../../microagents/agents/a04_local
 | `reviews` | list | No | One review per item, copied from the profile |
 | `tone` | one of: Professional, Friendly, Premium, Casual | No | - |
 | `goal` | string | No | - |
-| `has` | list | No | What the profile already has |
+| `has` | list | No | Checked and present on the profile |
+| `missing` | list | No | Checked and really absent. Anything in neither list is reported as not checked |
 
 Files are sent as `{"filename": "a.pdf", "content_base64": "..."}`, up to 10 MB each.
 
@@ -51,7 +53,7 @@ Files are sent as `{"filename": "a.pdf", "content_base64": "..."}`, up to 10 MB 
 
 Every agent returns the same outer shape: `status`, `result`, `report_markdown`, `evidence`, `warnings`, `human_review`, `usage` and `error`. See the [main README](../../README.md#one-shape-for-every-answer).
 
-The AI part of `result` has: `findings`, `keywords`, `review_themes`, `reply_templates`, `posts`, `first_7_days`, `first_30_days`, `first_90_days`, `kpis`. Values calculated by fixed rules are added next to them.
+The AI part of `result` has: `profile_description`, `findings`, `keywords`, `review_themes`, `reply_templates`, `posts`, `ask_the_owner`, `first_7_days`, `first_30_days`, `first_90_days`, `kpis`. Values calculated by fixed rules are added next to them.
 
 ## API requirements
 

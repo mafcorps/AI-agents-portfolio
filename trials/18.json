@@ -1,0 +1,23 @@
+{
+  "language": "Portuguese",
+  "company_name": "Oficina Rosa",
+  "limits": [
+    {
+      "category": "Meals",
+      "per_expense": "25"
+    },
+    {
+      "category": "Travel",
+      "per_expense": "60"
+    },
+    {
+      "category": "Office",
+      "per_expense": "100"
+    }
+  ],
+  "receipt_required_from": "20",
+  "expenses": {
+    "filename": "despesas.csv",
+    "content_base64": "ZGF0YTtmdW5jaW9uYXJpbztjYXRlZ29yaWE7Zm9ybmVjZWRvcjt2YWxvcjttb2VkYTtyZWNpYm87ZGVzY3JpY2FvCjIwMjYtMTItMDI7QW5hO01lYWxzO1Jlc3RhdXJhbnRlIEx1YTsyNCw5MDtFVVI7c2ltO0FsbW/Dp28gY29tIGNsaWVudGUKMjAyNi0xMi0wMztSdWk7VHJhdmVsO1ViZXI7MTgsMjA7RVVSO25hbztWaWFnZW0gYW8gY2xpZW50ZQoyMDI2LTEyLTAzO1J1aTtUcmF2ZWw7Qm9sdDs3MiwwMDtFVVI7c2ltO1ZpYWdlbSBhbyBhZXJvcG9ydG8KMjAyNi0xMi0wNTtBbmE7T2ZmaWNlO1N0YXBsZXM7MS4yMDA7RVVSO3NpbTtQYXBlbAoyMDI2LTEyLTA2O0FuYTtUcmF2ZWw7UnlhbmFpcjs0NSwwMDtVU0Q7c2ltO1ZvbwoyMDI2LTEyLTA3O1J1aTtNZWFscztSZXN0YXVyYW50ZSBMdWE7LTEyLDAwO0VVUjtzaW07RGV2b2x1w6fDo28KMjAyNy0wMi0wMTtSdWk7TWVhbHM7UGl6emEgQm9hOzE1LDAwO0VVUjtzaW07SmFudGFy"
+  }
+}

@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 from ..core.contract import Agent, AgentInput, Prepared
 from ..core.search import safe_url
-from ..core.text import bullets, numbers, table
+from ..core.text import bullets, norm, numbers, table
 
 HEADLINE, DESCRIPTION = 30, 90  # Google Ads limits
 
@@ -51,11 +51,11 @@ class AdCopywriter(Agent):
     instructions = """
 You are an advertising copywriter for small and medium businesses.
 Write ready-to-use ads from the business information. Use the research only for context about the market.
-- Requested ads: 5 for each requested platform, each with a really different angle. Leave the list of a platform that was not requested empty.
+- Requested ads: 5 for each requested platform. Each angle answers a different reason to buy or a different doubt, and no two ads open with the same idea or say the same thing in other words. Leave the list of a platform that was not requested empty.
 - Google Ads: every headline has at most 30 characters and every description at most 90 characters, spaces included.
 - Never claim features, prices, results, awards or numbers that the business did not supply. Never present research about others as a fact about this business.
 - No false urgency, and nothing that makes the reader feel judged for a personal characteristic.
-- Finish with exactly 3 recommendations for the campaign."""
+- Finish with exactly 3 recommendations for the campaign: what to test first, what the owner must have ready, and what to measure."""
 
     def prepare(self, inp, ctx):
         if inp.website_url:
@@ -81,6 +81,9 @@ Write ready-to-use ads from the business information. Use the research only for 
             for text, limit in [(h, HEADLINE) for h in ad.headlines] + [(d, DESCRIPTION) for d in ad.descriptions]:
                 if len(text) > limit:
                     ctx.warn(f"Google ad {n}: \"{text}\" has {len(text)} characters. The limit is {limit}.")
+        for label, heads in (("Meta", [a.headline for a in out.meta_ads]), ("Google", [" ".join(sorted(a.headlines)) for a in out.google_ads])):
+            if len({norm(h) for h in heads}) < len(heads):
+                ctx.warn(f"Two {label} ads have the same headline. Change one, or the test tells you nothing.")
         given = set(numbers(prep.content.split("RESEARCH ABOUT")[0]))
         copy = " ".join([a.headline + " " + a.primary_text + " " + a.description for a in out.meta_ads] + [" ".join(a.headlines + a.descriptions) for a in out.google_ads])
         extra = sorted(set(numbers(copy)) - given)
@@ -97,8 +100,6 @@ Write ready-to-use ads from the business information. Use the research only for 
             rows = [["Headline", h, len(h)] for h in a.headlines] + [["Description", d, len(d)] for d in a.descriptions]
             parts.append(f"## Google ad {n}: {a.angle}\n\n{table(['Part', 'Text', 'Characters'], rows)}\n\n- Call to action: {a.call_to_action}\n- Keywords: {', '.join(a.keywords)}")
         parts.append("## Recommendations\n\n" + bullets(out.recommendations))
-        if prep.facts["sources"]:
-            parts.append("## Research used\n\n" + bullets(prep.facts["sources"]))
         return "\n\n".join(parts)
 
     sample_results = [{"title": "Cargo bikes in the city", "url": "https://example.com/cargo", "date": "", "content": "Families look for alternatives to a second car."}]

@@ -76,7 +76,8 @@ For real use, n8n and Docker, follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 | `microagents/` | The Python code: shared core, 20 agents, API and command line |
 | `agents/` | A guide and an example input for each agent |
 | `n8n/connected/` | 20 workflows that use the Python service. All checks are active |
-| `n8n/standalone/` | 20 simpler workflows that need only n8n |
+| `n8n/standalone/` | 20 simpler workflows that need only n8n. They do not have the repairs of version 1.2.0 |
+| `trials/` | One harder, realistic input with traps for each agent, and what a good answer looks like |
 | `tests/` | Automated tests |
 | `docs/` | Everything else, starting with [ECOSYSTEM.md](docs/ECOSYSTEM.md) |
 | `scripts/` | Builds the connected workflows and the agent guides |

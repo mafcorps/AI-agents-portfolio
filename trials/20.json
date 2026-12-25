@@ -1,0 +1,15 @@
+{
+  "language": "Dutch",
+  "shop_name": "Webwinkel Noord",
+  "order_number": "B-778",
+  "customer_first_name": "Sanne",
+  "item": "Waterkoker",
+  "delivery_date": "2026-10-20",
+  "request_date": "2026-12-22",
+  "return_window_days": 30,
+  "item_condition": "used",
+  "reason": "faulty",
+  "return_address": "Voorbeeldstraat 1, Den Haag",
+  "who_pays_return": "not_set",
+  "customer_message": "De waterkoker gaf een schok en rook naar verbrand plastic! Ik wil mijn geld terug, anders ga ik naar de Consumentenbond."
+}

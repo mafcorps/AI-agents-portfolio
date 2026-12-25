@@ -73,7 +73,7 @@ class ExpenseAnalyst(Agent):
 You explain the result of an expense check to a finance person.
 - Totals and flags were calculated by the system and are final. Do not calculate, change or add any.
 - questions: exactly one for every line under FLAGGED ROWS, also for possible duplicates and missing categories. Copy the row name exactly, such as CSV 3. The question is polite, neutral and about the reason. There may be a good reason. Never accuse anyone.
-- main_point: one or two sentences."""
+- main_point: one or two plain sentences on what needs attention first and the amount involved. Never write "the system" or "rows"."""
     OCR = "You read a photo of a receipt. Give the shop, date, final total and currency exactly as printed. When something is not readable, leave it empty and set readable to false if the total is unclear. Never guess a digit."
     CAT = "You put expenses into one of the allowed categories, using the vendor and the description. Use exactly the allowed names. When unsure, leave the category empty."
 
@@ -98,10 +98,10 @@ You explain the result of an expense check to a finance person.
         flagged = [r for r in rows if r["flags"]]
         totals: dict = {}
         for r in rows:
-            if r["value"] is not None and r["currency"] == inp.currency:
+            if r["value"] is not None and not r["unclear"] and r["currency"] == inp.currency:
                 totals[r["category"] or "No category"] = totals.get(r["category"] or "No category", Decimal(0)) + r["value"]
         facts = {"rows": [{k: (f"{v:.2f}" if isinstance(v, Decimal) else v) for k, v in r.items() if k != "amount"} | {"amount_as_written": r["amount"]} for r in rows], "row_count": len(rows), "flag_count": sum(len(r["flags"]) for r in rows),
-                 "total": f"{sum(totals.values(), Decimal(0)):.2f}", "currency": inp.currency, "totals_by_category": {k: f"{v:.2f}" for k, v in sorted(totals.items())}, "rows_outside_total": [r["row"] for r in rows if r["value"] is None or r["currency"] != inp.currency]}
+                 "total": f"{sum(totals.values(), Decimal(0)):.2f}", "currency": inp.currency, "totals_by_category": {k: f"{v:.2f}" for k, v in sorted(totals.items())}, "rows_outside_total": [r["row"] for r in rows if r["value"] is None or r["unclear"] or r["currency"] != inp.currency]}
         text = "\n".join(f"{r['row']} | {r['employee'] or 'unknown'} | {r['vendor']} | {r['amount']} | {'; '.join(r['flags'])}" for r in flagged)
         if flagged:
             ctx.need_review("Some expenses need a check")
@@ -164,6 +164,7 @@ You explain the result of an expense check to a finance person.
                 else:
                     seen[key] = r
             r["value"], r["flags"] = v, fl
+            r["unclear"] = v is not None and ambiguous_amount(r["amount"]) and not r.get("from_photo")
 
     def check(self, inp, prep, out, ctx):
         ok = {r["row"] for r in prep.facts["rows"] if r["flags"]}
@@ -180,7 +181,7 @@ You explain the result of an expense check to a finance person.
         f = prep.facts
         o = [f"# Expense check: {inp.company_name}", f"**Total: {f['total']} {f['currency']}** in {f['row_count']} expenses, with {f['flag_count']} flag(s).", out.main_point if out else "Nothing needs a check.",
              "## By category\n\n" + table(["Category", "Total"], [[k, v] for k, v in f["totals_by_category"].items()]),
-             "## To check\n\n" + table(["Row", "Employee", "Vendor", "Amount", "Reason"], [[r["row"], r["employee"], r["vendor"], r["amount_as_written"], "; ".join(r["flags"])] for r in f["rows"] if r["flags"]])]
+             "## To check\n\n" + table(["Row", "Employee", "Vendor", "Amount", "Reason"], [[r["row"], r["employee"], r["vendor"], r["amount_as_written"] if r["unclear"] or not r["value"] else r["value"], "; ".join(r["flags"])] for r in f["rows"] if r["flags"]])]
         if out:
             o.append("## Questions to send\n\n" + bullets(f"{q.row}: {q.question}" for q in out.questions))
         if f["rows_outside_total"]:

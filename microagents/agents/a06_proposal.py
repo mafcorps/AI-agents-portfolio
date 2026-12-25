@@ -1,9 +1,13 @@
+import re
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
 from ..core.contract import Agent, AgentInput, Prepared
 from ..core.text import bullets, money, table
+
+
+LEAK = re.compile(r"\b(the briefing|(was|were|is|are) not (requested|provided|supplied|specified|stated)|not a confirmed commitment|requested timeframe|the client (would|may|wants)|o briefing|n[aã]o (foi|foram) (indicad|fornecid|pedid)\w+|de briefing)\b", re.I)
 
 
 class Input(AgentInput):
@@ -54,11 +58,18 @@ You write commercial proposals for small companies.
 - Do not write prices, discounts, payment terms, dates or guarantees. Price, delivery time and terms are added by the system, exactly as supplied.
 - Never turn the date the client wants into a commitment.
 - Advertising budgets and costs of third parties are not included unless the company says so. Put them out of scope.
+- Everything outside "internal" is read by the client. Speak to them directly, with confidence and in plain words. Never mention the briefing, what was or was not supplied, missing information, or services they did not ask for.
+- Doubts, gaps and conflicts, such as a date we cannot promise, go only in "internal".
 - "internal" is for the seller only: be frank about gaps and risks."""
+
+    @staticmethod
+    def price(inp) -> str:
+        """The price exactly as supplied. The currency is added only to a bare number."""
+        return f"{inp.price} {inp.currency}" if re.fullmatch(r"[\d.,' ]+", inp.price) and inp.currency != "Other" else inp.price
 
     def prepare(self, inp, ctx):
         tbc = "To be confirmed"
-        facts = {"prepared_for": inp.client_name or tbc, "prepared_by": inp.company_name, "date": ctx.today.isoformat(), "price": f"{inp.price} ({inp.currency})" if inp.price else tbc,
+        facts = {"prepared_for": inp.client_name or tbc, "prepared_by": inp.company_name, "date": ctx.today.isoformat(), "price": self.price(inp) if inp.price else tbc,
                  "delivery_time": inp.delivery_time or tbc, "terms": inp.terms or "To be agreed"}
         info = self.lines(client=inp.client_name, our_company=inp.company_name, about_us=inp.company_description, what_we_offer=inp.product_service, price=inp.price, currency=inp.currency,
                           delivery_time=inp.delivery_time, additional_requirements=inp.additional_requirements, terms=inp.terms, tone=inp.tone)
@@ -70,6 +81,9 @@ You write commercial proposals for small companies.
         if extra:
             ctx.warn("Amounts that you did not supply appear in the text: " + ", ".join(str(e) for e in sorted(extra)) + ".")
             ctx.need_review("Unsupported amounts in the proposal")
+        if LEAK.search(client_text):
+            ctx.warn("The client part talks about the briefing or about missing information. Rewrite that sentence before sending.")
+            ctx.need_review("Internal remarks in the part for the client")
         for word in ("guarantee", "garantimos", "garantia", "garantizamos"):
             if word in client_text.lower() and word not in prep.content.lower():
                 ctx.warn("The text mentions a guarantee that you did not supply.")

@@ -123,4 +123,5 @@ def table(headers: list[str], rows: list[list]) -> str:
 
 
 def bullets(items) -> str:
+    items = list(items)
     return "\n".join(f"- {i}" for i in items) if items else "None."

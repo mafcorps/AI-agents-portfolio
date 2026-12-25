@@ -112,10 +112,11 @@ You research a company before a first sales contact.
         return out
 
     def report(self, inp, prep, out):
+        used = {f.url for f in out.facts} | {p.url for p in out.pain_points if p.url}
         rows = [[p.pain_point, s, p.quote, p.url, p.how_we_help] for p, s in zip(out.pain_points, prep.facts["pain_point_status"])]
         return "\n\n".join([f"# Lead report: {inp.company_name}", out.summary, "## Verified facts\n\n" + table(["Fact", "Quote", "Source"], [[f.fact, f.quote, f.url] for f in out.facts]),
                             "## Possible needs\n\n" + table(["Need", "Status", "Quote", "Source", "How you help"], rows), f"## Connection request\n\n{out.connection_request}", f"## First message\n\n{out.first_message}",
-                            f"## Follow-up\n\n{out.follow_up}", "## Verify before contact\n\n" + bullets(out.verify_first), "## Sources\n\n" + bullets(f"[{s['title']}]({s['url']})" for s in prep.facts["sources"])])
+                            f"## Follow-up\n\n{out.follow_up}", "## Verify before contact\n\n" + bullets(out.verify_first), "## Sources\n\n" + (bullets(f"[{s['title']}]({s['url']})" for s in prep.facts["sources"] if s["url"] in used) if used else f"{len(prep.facts['sources'])} pages were read and none could be confirmed as this company, so none is used.")])
 
     sample_results = [{"title": "Tulp Dental grows", "url": "https://example.com/tulp", "date": "2026-12-10", "content": "Tulp Dental will open two clinics in The Hague. Patients say it is hard to reach the clinic by phone."}]
 

@@ -2,11 +2,9 @@
 
 Date: 24 December 2026. This is a review by the developer with automated tests. It is not an external penetration test.
 
-## Urgent: replace the old Tavily key
+## The old Tavily key
 
-A real Tavily key was inside the original workflows 02 and 05 and is still in the git history. This branch no longer contains it in its current files. Deleting a file does not delete the history, so **the key must be revoked** at [app.tavily.com](https://app.tavily.com).
-
-After that, cleaning the history is optional. It rewrites the shared history and cannot be undone easily, so it was not done.
+A real Tavily key was inside the original workflows 02 and 05 and is still in the git history. The owner deleted that key at Tavily on 25 December 2026, so it no longer works. The current files contain no key. Deleting a file does not delete the history: a key that was ever committed must always be revoked.
 
 ## Protection in place
 

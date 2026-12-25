@@ -50,7 +50,7 @@ How the score works: Core function (25), Input checks and errors (10), Simulated
 
 ## Actions for the owner, in this order
 
-1. Delete the old Tavily key and create a new one. See [SECURITY.md](SECURITY.md).
+1. Run the harder trials in [trials](../trials/README.md) with the real AI and read the answers.
 2. Push the `develop` branch and open a pull request.
 3. Try one agent with real texts and read 20 results.
 4. Choose one agent and show it to three possible customers.

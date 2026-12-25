@@ -210,7 +210,7 @@ def test_18_flags():
     want = [None, "0.01 over the Meals limit", "No receipt", "in the future", "read in two ways", "missing or not readable", "Currency is USD", "Negative amount"]
     for got, w in zip(fl, want):
         assert (not got) if w is None else any(w in x for x in got), (got, w)
-    assert r.result["rows_outside_total"] == ["CSV 7", "CSV 8"]
+    assert r.result["rows_outside_total"] == ["CSV 6", "CSV 7", "CSV 8"]
 
 
 def test_18_duplicates_by_two_people():

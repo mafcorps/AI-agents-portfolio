@@ -63,8 +63,8 @@ def test_03_needs_a_source_and_blocks_private_links():
 
 def test_04_score_is_calculated():
     every = ["address", "phone", "opening_hours", "website", "photos", "description", "services_with_prices", "booking_link"]
-    assert go("04", has=every).result["profile_score"] == 100 and go("04", has=[]).result["profile_score"] == 0
-    r = go("04", has=[x for x in every if x != "address"], business_type="Service area")
+    assert go("04", has=every, missing=[]).result["profile_score"] == 100 and go("04", has=[], missing=every).result["profile_score"] == 0
+    r = go("04", has=[x for x in every if x != "address"], missing=[], business_type="Service area")
     assert r.result["profile_score"] == 100 and "address" not in r.result["missing_items"]
 
 
@@ -93,7 +93,7 @@ def test_05_message_limits():
 
 def test_06_price_comes_from_the_input():
     r = go("06")
-    assert r.result["price"] == "300 (EUR)" and r.result["date"] == "2026-12-24"
+    assert r.result["price"] == "300 EUR" and r.result["date"] == "2026-12-24"
     r = go("06", price="")
     assert r.result["price"] == "To be confirmed" and "The price is still to be confirmed" in r.human_review.reasons
 

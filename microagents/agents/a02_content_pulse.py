@@ -1,9 +1,13 @@
+import re
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
 from ..core.contract import Agent, AgentInput, Prepared
 from ..core.text import bullets, norm, table
+
+
+NOTE = re.compile(r"\b(approved (repair|moment|photo|video|footage)|not (provided|supplied|confirmed)|if you have (an? )?(approved|permission)|without (claiming|implying)|not making claims|the (briefing|research))\b", re.I)
 
 
 class Input(AgentInput):
@@ -57,6 +61,8 @@ class ContentPulse(Agent):
 You are a social media strategist for short video.
 - Everything must fit this business, its audience, tone and objective. No idea that would fit any business.
 - Scripts have 60 to 120 words, open with the hook, and can be filmed with a phone.
+- A script holds only the words the person says out loud. It teaches, shows or tells one concrete thing about the products of this business. Never put notes to the owner, doubts, rules or missing information in a script: those go in production_note.
+- A question to the audience closes a script. It is not the whole script.
 - A trend may be named only if it is in the research, with its link. Never invent sounds, statistics or trends.
 - Mix teaching, showing work, answering questions, stories, community and a few direct offers."""
     BATCH = 10
@@ -100,6 +106,10 @@ You are a social media strategist for short video.
         repeated = sorted({t for t in titles if titles.count(t) > 1})
         if repeated:
             ctx.warn(f"Repeated titles: {', '.join(repeated)}.")
+        notes = [str(d.day) for d in out.days if NOTE.search(f"{d.script} {d.caption}")]
+        if notes:
+            ctx.warn(f"Notes to the owner slipped into the script or caption of day {', '.join(notes)}. Rewrite them.")
+            ctx.need_review("A script contains notes that must not be said on camera")
         if inp.platforms != "Both" and any(d.platform != inp.platforms for d in out.days):
             ctx.warn(f"Some days were moved to {inp.platforms}, the platform you chose.")
             for d in out.days:
@@ -123,6 +133,5 @@ You are a social media strategist for short video.
     def sample_output(cls, system, user, schema):
         if schema is Plan:
             return dict(summary="Show honest repairs.", pillars=["Quick fixes", "Before and after", "Questions", "The person"], trends=["Before and after repairs https://example.com/trends"], kpis=["Saves", "Profile visits", "Bookings"], opportunities=["Winter checks", "School runs", "Neighbourhood groups"])
-        import re
         a, b = map(int, re.search(r"Write days (\d+) to (\d+)", user).groups())
         return dict(days=[dict(day=i, platform="TikTok" if i % 2 else "Instagram", pillar="Quick fixes", format="Talking hands", title=f"Fix number {i}", hook="Your brakes squeak?", script="Show the brake pad.", caption="Try this.", hashtags=["#bike"], call_to_action="Save this", production_note="Film close up") for i in range(a, b + 1)])

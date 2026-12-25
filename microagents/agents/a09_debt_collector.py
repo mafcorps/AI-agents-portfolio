@@ -39,6 +39,9 @@ def level(days: int) -> str:
     return "1 Friendly" if days <= 7 else "2 Professional" if days <= 15 else "3 Firm" if days <= 30 else "4 Urgent"
 
 
+DISPUTED = {"disputed", "in dispute", "em disputa", "contestada", "contestado", "betwist"}
+
+
 class Input(AgentInput):
     invoices: FileInput = Field(description="CSV with invoice_number, customer_name, customer_email, due_date, amount, payment_status")
     company_name: str = Field(min_length=2, max_length=200)
@@ -86,7 +89,7 @@ You write polite payment reminders, one for every invoice listed.
                 action, why = "skip", "Already paid"
             elif st in VOID:
                 action, why = "skip", "Cancelled or refunded"
-            elif norm(r.get("disputed", "")) in ("yes", "true", "1", "sim"):
+            elif st in DISPUTED or norm(r.get("disputed", "")) in ("yes", "true", "1", "sim", "ja"):
                 action, why = "check", "The customer disputes this invoice"
             elif st not in OPEN:
                 action, why = "check", f"Unknown payment status: {r['payment_status'] or 'empty'}"
@@ -107,8 +110,12 @@ You write polite payment reminders, one for every invoice listed.
             else:
                 action, why = "remind", f"{days} days overdue"
             seen.setdefault(num, r["_row"])
-            out.append(dict(row=r["_row"], invoice_number=num, customer=r["customer_name"], email=r.get("customer_email", ""), amount=f"{amt:.2f}" if amt is not None else r["amount"], currency=cur, due_date=due.isoformat() if due else r["due_date"],
+            out.append(dict(row=r["_row"], invoice_number=num, customer=r["customer_name"], email=r.get("customer_email", ""), amount=f"{amt:.2f}" if amt is not None and not ambiguous_amount(r["amount"]) else r["amount"], currency=cur, due_date=due.isoformat() if due else r["due_date"],
                             days_overdue=max(days, 0), level=level(days) if action == "remind" else "", action=action, reason=why))
+        closed = {o["invoice_number"] for o in out if o["reason"] in ("Already paid", "Cancelled or refunded", "The customer disputes this invoice")}
+        for o in out:
+            if o["action"] == "remind" and o["invoice_number"] in closed:
+                o.update(action="check", reason="Another row says this invoice is paid, cancelled or disputed", level="")
         due_now = [o for o in out if o["action"] == "remind"]
         totals: dict = {}
         for o in due_now:
@@ -159,7 +166,7 @@ You write polite payment reminders, one for every invoice listed.
         inv = prep.facts["invoices"]
         o = [f"# Payment reminders: {inp.company_name}", "**Overdue:** " + (", ".join(f"{v} {k}" for k, v in prep.facts["overdue_totals"].items()) or "nothing"),
              "## Invoices\n\n" + table(["Invoice", "Customer", "Amount", "Due", "Action", "Reason"], [[x["invoice_number"], x["customer"], f"{x['amount']} {x['currency']}", x["due_date"], x["action"], x["reason"]] for x in inv])]
-        by = {x["invoice_number"]: x for x in inv}
+        by = {x["invoice_number"]: x for x in inv if x["action"] == "remind"}
         for e in out.emails if out else []:
             o.append(f"## Draft for {e.invoice_number}\n\n- To: {by[e.invoice_number]['email'] or 'missing'}\n- Subject: {e.subject}\n- Level: {by[e.invoice_number]['level']}\n\n{e.body}")
         return "\n\n".join(o)

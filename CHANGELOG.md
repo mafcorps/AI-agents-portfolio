@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 - 25 December 2026, branch `develop`
+
+A review of all 20 real answers, as if a customer had paid for them, and the first run about a real business. The repairs pass the simulated tests. They still need a run with the real AI.
+
+- 04 separates "missing" from "not checked", writes the profile description, and asks for varied searches and posts. The new field `missing` lists what was checked and is absent
+- 09 never reminds about an invoice that another row calls paid or disputed, keeps the level of repeated invoices, and shows unclear amounts as written
+- 18 leaves amounts that can be read in two ways out of the total
+- 06 writes "300 EUR", and flags internal doubts in the part for the client
+- 02 flags notes that slipped into a script. 13 no longer calls an unknown answer a contradiction
+- 01 and 05 no longer list pages that were only read. 07 and 10 have extra checks
+- Titles and labels follow the language in Portuguese and Dutch
+- `trials/` has a harder, realistic input with traps for each agent
+- The standalone n8n workflows did not change. Use the connected ones to get these repairs
+
 ## 1.1.0 - 25 December 2026, branch `develop`
 
 Repairs after the first run with the real AI, confirmed in a second run. Details are in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).

@@ -86,7 +86,39 @@
               "fieldLabel": "Goal"
             },
             {
-              "fieldLabel": "Has",
+              "fieldLabel": "Checked and present on the profile",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "address"
+                  },
+                  {
+                    "option": "phone"
+                  },
+                  {
+                    "option": "opening_hours"
+                  },
+                  {
+                    "option": "website"
+                  },
+                  {
+                    "option": "photos"
+                  },
+                  {
+                    "option": "description"
+                  },
+                  {
+                    "option": "services_with_prices"
+                  },
+                  {
+                    "option": "booking_link"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Checked and missing on the profile",
               "fieldType": "checkbox",
               "fieldOptions": {
                 "values": [
@@ -159,7 +191,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Turns the form into the JSON that the agents service expects.\nconst map = [{\"key\": \"business_name\", \"label\": \"Business name\", \"how\": \"text\"}, {\"key\": \"business_type\", \"label\": \"Business type\", \"how\": \"text\"}, {\"key\": \"location\", \"label\": \"Location\", \"how\": \"text\"}, {\"key\": \"category\", \"label\": \"Category\", \"how\": \"text\"}, {\"key\": \"services\", \"label\": \"Services\", \"how\": \"text\"}, {\"key\": \"audience\", \"label\": \"Audience\", \"how\": \"text\"}, {\"key\": \"competitors\", \"label\": \"Competitors\", \"how\": \"text\"}, {\"key\": \"website_url\", \"label\": \"Website url\", \"how\": \"text\"}, {\"key\": \"profile_details\", \"label\": \"Profile details\", \"how\": \"text\"}, {\"key\": \"reviews\", \"label\": \"Reviews (one per line)\", \"how\": \"lines\"}, {\"key\": \"tone\", \"label\": \"Tone\", \"how\": \"text\"}, {\"key\": \"goal\", \"label\": \"Goal\", \"how\": \"text\"}, {\"key\": \"has\", \"label\": \"Has\", \"how\": \"list\"}, {\"key\": \"language\", \"label\": \"Language\", \"how\": \"text\"}];\nconst item = $input.first(), form = item.json, body = {};\nconst clean = v => String(v ?? '').trim();\nconst files = async names => Promise.all(names.map(async n => ({\n  filename: item.binary[n].fileName || n,\n  content_base64: (await this.helpers.getBinaryDataBuffer(0, n)).toString('base64') })));\nfor (const m of map) {\n  const raw = form[m.label];\n  if (m.how === 'file' || m.how === 'files') {\n    const base = m.label.replace(/\\W/g, '_');\n    const names = Object.keys(item.binary || {}).filter(n => n === base || (n.startsWith(base + '_') && /^\\d+$/.test(n.slice(base.length + 1))));\n    if (names.length) { const f = await files(names); body[m.key] = m.how === 'file' ? f[0] : f; }\n    continue;\n  }\n  if (Array.isArray(raw)) { if (raw.length) body[m.key] = raw; continue; }\n  const v = clean(raw);\n  if (!v) continue;\n  if (m.how === 'number') body[m.key] = Number.isNaN(Number(v.replace(',', '.'))) ? v : Number(v.replace(',', '.'));\n  else if (m.how === 'bool') body[m.key] = v === 'Yes';\n  else if (m.how === 'date') body[m.key] = v.slice(0, 10);\n  else if (m.how === 'lines') body[m.key] = v.split('\\n').map(clean).filter(Boolean);\n  else if (m.how === 'document') body[m.key] = [{ title: 'Your information', text: v }];\n  else if (m.how === 'records') body[m.key] = v.split('\\n').map(clean).filter(Boolean).map(l => {\n    const parts = l.split(m.sep), out = {};\n    m.names.forEach((n, i) => { out[n] = clean(i === m.names.length - 1 ? parts.slice(i).join(m.sep) : parts[i]); });\n    return out; });\n  else body[m.key] = v;\n}\nreturn [{ json: { body } }];"
+        "jsCode": "// Turns the form into the JSON that the agents service expects.\nconst map = [{\"key\": \"business_name\", \"label\": \"Business name\", \"how\": \"text\"}, {\"key\": \"business_type\", \"label\": \"Business type\", \"how\": \"text\"}, {\"key\": \"location\", \"label\": \"Location\", \"how\": \"text\"}, {\"key\": \"category\", \"label\": \"Category\", \"how\": \"text\"}, {\"key\": \"services\", \"label\": \"Services\", \"how\": \"text\"}, {\"key\": \"audience\", \"label\": \"Audience\", \"how\": \"text\"}, {\"key\": \"competitors\", \"label\": \"Competitors\", \"how\": \"text\"}, {\"key\": \"website_url\", \"label\": \"Website url\", \"how\": \"text\"}, {\"key\": \"profile_details\", \"label\": \"Profile details\", \"how\": \"text\"}, {\"key\": \"reviews\", \"label\": \"Reviews (one per line)\", \"how\": \"lines\"}, {\"key\": \"tone\", \"label\": \"Tone\", \"how\": \"text\"}, {\"key\": \"goal\", \"label\": \"Goal\", \"how\": \"text\"}, {\"key\": \"has\", \"label\": \"Checked and present on the profile\", \"how\": \"list\"}, {\"key\": \"missing\", \"label\": \"Checked and missing on the profile\", \"how\": \"list\"}, {\"key\": \"language\", \"label\": \"Language\", \"how\": \"text\"}];\nconst item = $input.first(), form = item.json, body = {};\nconst clean = v => String(v ?? '').trim();\nconst files = async names => Promise.all(names.map(async n => ({\n  filename: item.binary[n].fileName || n,\n  content_base64: (await this.helpers.getBinaryDataBuffer(0, n)).toString('base64') })));\nfor (const m of map) {\n  const raw = form[m.label];\n  if (m.how === 'file' || m.how === 'files') {\n    const base = m.label.replace(/\\W/g, '_');\n    const names = Object.keys(item.binary || {}).filter(n => n === base || (n.startsWith(base + '_') && /^\\d+$/.test(n.slice(base.length + 1))));\n    if (names.length) { const f = await files(names); body[m.key] = m.how === 'file' ? f[0] : f; }\n    continue;\n  }\n  if (Array.isArray(raw)) { if (raw.length) body[m.key] = raw; continue; }\n  const v = clean(raw);\n  if (!v) continue;\n  if (m.how === 'number') body[m.key] = Number.isNaN(Number(v.replace(',', '.'))) ? v : Number(v.replace(',', '.'));\n  else if (m.how === 'bool') body[m.key] = v === 'Yes';\n  else if (m.how === 'date') body[m.key] = v.slice(0, 10);\n  else if (m.how === 'lines') body[m.key] = v.split('\\n').map(clean).filter(Boolean);\n  else if (m.how === 'document') body[m.key] = [{ title: 'Your information', text: v }];\n  else if (m.how === 'records') body[m.key] = v.split('\\n').map(clean).filter(Boolean).map(l => {\n    const parts = l.split(m.sep), out = {};\n    m.names.forEach((n, i) => { out[n] = clean(i === m.names.length - 1 ? parts.slice(i).join(m.sep) : parts[i]); });\n    return out; });\n  else body[m.key] = v;\n}\nreturn [{ json: { body } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,

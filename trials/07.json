@@ -1,0 +1,24 @@
+{
+  "language": "Portuguese",
+  "objection": "Já tenho Instagram, não preciso de site.",
+  "customer_name": "Sr. Paulo",
+  "product_service": "Site de uma página, 300 euros, pago só se gostar",
+  "customer_profile": "Barbeiro com 800 seguidores, sem site, muitos telefonemas a perguntar preços",
+  "sales_history": [
+    {
+      "objection": "Já tenho Facebook",
+      "response": "Perguntei quantas pessoas ligam só para saber o preço.",
+      "outcome": "won"
+    },
+    {
+      "objection": "Não preciso de site",
+      "response": "Mostrei um exemplo no telemóvel.",
+      "outcome": "lost"
+    },
+    {
+      "objection": "Tenho Instagram",
+      "response": "Ofereci uma pré-visualização grátis.",
+      "outcome": "progressed"
+    }
+  ]
+}

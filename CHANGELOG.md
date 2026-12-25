@@ -2,7 +2,7 @@
 
 ## 1.1.0 - 25 December 2026, branch `develop`
 
-Repairs after the first run with the real AI. Details are in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+Repairs after the first run with the real AI, confirmed in a second run. Details are in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 - The AI now sees the limits of every list. Agent 04 failed without them
 - 05 no longer uses facts about another company with a similar name
@@ -32,4 +32,4 @@ Repairs after the first run with the real AI. Details are in [docs/TEST_REPORT.m
 - Tavily keys removed from the workflows. The old key is still in the history and must be revoked
 
 **Not done**
-- Tests with the real AI, search, audio, Trello, Notion and Docker
+- Tests with audio, photos, Trello, Notion and Docker

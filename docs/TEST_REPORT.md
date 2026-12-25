@@ -2,7 +2,7 @@
 
 Date: 25 December 2026, version 1.1.0. Python 3.13 on Linux, n8n 2.50.20.
 
-**Everything passes with simulated AI. In the first run with the real AI, 18 of 20 agents gave a useful result.** The repairs after that run were not tested with the real AI yet.
+**Everything passes with simulated AI. With the real AI, all 20 agents gave a useful answer, with one made-up example each.** Nothing was tested with a real customer.
 
 ## Results
 
@@ -18,6 +18,7 @@ Date: 25 December 2026, version 1.1.0. Python 3.13 on Linux, n8n 2.50.20.
 | Page with dangerous code in the input | The code was shown as text or removed | Same |
 | Service switched off | Clear message | Same |
 | First run with the real AI, version 1.0.0 | 19 of 20 answered, 04 failed | Real |
+| Second run with the real AI, version 1.1.0 | 20 of 20 answered | Real |
 
 The 20 skipped tests are the ones that need real keys, one for each agent.
 
@@ -36,7 +37,11 @@ The 20 skipped tests are the ones that need real keys, one for each agent.
 | 17 | Vague activities, and "Not specified in the handbook" in every row | Clearer instructions |
 | 18 | Gave no questions to send | Clearer instructions. Code writes a question when the AI does not |
 
-The other answers were read once and had no serious mistake.
+The second run on the same day, with version 1.1.0, confirmed all of these repairs. It also cost about 0.11 USD. All answers were read once by the developer and had no serious mistake. Small points that remain:
+
+- 05 found nothing about its made-up company, so research on a real company was not proven
+- 12 found no signal for its example, so a real signal was not proven
+- 10 can repeat what a customer claims as if it were a fact. Read the public reply before you post it
 
 ## What the tests cover
 
@@ -48,7 +53,6 @@ The other answers were read once and had no serious mistake.
 
 ## Not tested
 
-- Version 1.1.0 with the real AI
 - Real AI answers with real customer texts, and more than one example
 - Real audio and photos of receipts
 - Sending tasks to real Trello or Notion accounts

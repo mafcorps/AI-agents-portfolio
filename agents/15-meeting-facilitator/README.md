@@ -2,7 +2,7 @@
 
 **Writes the minutes and the task list, with proof for every decision.**
 
-Status: **development complete, tested with simulated AI. One run with the real AI worked, with version 1.0.0.** Not ready for customers. Next step after that: real audio, Trello and Notion tests.
+Status: **development complete, tested with simulated AI. Works with the real AI in one made-up example.** Not ready for customers. Next step after that: real audio, Trello and Notion tests.
 
 ## The problem
 

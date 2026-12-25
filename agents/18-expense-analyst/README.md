@@ -2,7 +2,7 @@
 
 **Checks expenses and receipts against the policy with exact calculations.**
 
-Status: **development complete, tested with simulated AI. One run with the real AI worked, with version 1.0.0.** Not ready for customers. Next step after that: photo reading test with real receipts.
+Status: **development complete, tested with simulated AI. Works with the real AI in one made-up example.** Not ready for customers. Next step after that: photo reading test with real receipts.
 
 ## The problem
 

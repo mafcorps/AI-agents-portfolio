@@ -2,7 +2,7 @@
 
 **Finds public signs that a company needs what you sell, with proof.**
 
-Status: **development complete, tested with simulated AI. One run with the real AI worked, with version 1.0.0.** Not ready for customers. Next step after that: a schedule and an alert.
+Status: **development complete, tested with simulated AI. Works with the real AI in one made-up example.** Not ready for customers. Next step after that: a schedule and an alert.
 
 ## The problem
 

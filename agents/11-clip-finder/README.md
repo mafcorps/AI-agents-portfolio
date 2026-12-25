@@ -2,7 +2,7 @@
 
 **Finds the best Shorts inside a long video, with exact times.**
 
-Status: **development complete, tested with simulated AI. The real AI answered, but the example had no useful clip. New example, not tested again yet.** Not ready for customers. Next step after that: transcription test with real audio.
+Status: **development complete, tested with simulated AI. Works with the real AI in one made-up example.** Not ready for customers. Next step after that: transcription test with real audio.
 
 ## The problem
 

@@ -1,0 +1,20 @@
+{
+  "target_language": "Portuguese",
+  "source_language": "English",
+  "industry": "Machinery",
+  "text": "WARNING: Disconnect the power supply and wait 5 minutes before opening the housing. Failure to do so can cause death.\n\n1. Loosen the four M8 bolts in a cross pattern. Do not remove them.\n2. Check the gasket. Replace it if it is thinner than 1.2 mm.\n3. Tighten the bolts to 24.5 Nm. Never exceed 30 Nm.\n\nThe unit must not be operated below -10 °C or above 45 °C. Lubricate the bearing every 1,500 operating hours.",
+  "glossary": [
+    {
+      "source": "gasket",
+      "target": "junta"
+    },
+    {
+      "source": "bearing",
+      "target": "rolamento"
+    },
+    {
+      "source": "housing",
+      "target": "carcaça"
+    }
+  ]
+}

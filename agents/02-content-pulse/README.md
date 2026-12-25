@@ -2,7 +2,7 @@
 
 **Plans up to 30 days of short videos with scripts and captions.**
 
-Status: **development complete, tested with simulated AI. Works with the real AI in one made-up example.** Not ready for customers.
+Status: **development complete, tested with simulated AI. Tried with the real AI on one easy and one hard example.** Not ready for customers.
 
 ## The problem
 
@@ -48,7 +48,7 @@ Files are sent as `{"filename": "a.pdf", "content_base64": "..."}`, up to 10 MB 
 
 Every agent returns the same outer shape: `status`, `result`, `report_markdown`, `evidence`, `warnings`, `human_review`, `usage` and `error`. See the [main README](../../README.md#one-shape-for-every-answer).
 
-The AI part of `result` has: `summary`, `pillars`, `trends`, `kpis`, `opportunities`, `days`. Values calculated by fixed rules are added next to them.
+The AI part of `result` has: `summary`, `pillars`, `trends`, `ask_the_owner`, `kpis`, `opportunities`, `days`. Values calculated by fixed rules are added next to them.
 
 ## API requirements
 

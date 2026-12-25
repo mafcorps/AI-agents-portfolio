@@ -48,10 +48,16 @@ class Reading(BaseModel):
     quote: str = Field(description="Words from the message that show it")
 
 
+class Contradiction(BaseModel):
+    criterion: Literal["budget", "timeline", "role", "fit"]
+    quote: str = Field(description="Words from the message that contradict the answer")
+    explanation: str
+
+
 class Output(BaseModel):
     need: str
     readings: list[Reading] = Field(description="Only for criteria marked unknown, and only when the message really shows it")
-    contradictions: list[str]
+    contradictions: list[Contradiction] = Field(description="Only when an answer that is not unknown says something else than the message")
     questions: Annotated[list[str], Field(max_length=3)]
     first_reply: str
 
@@ -64,9 +70,10 @@ You help a small team answer new enquiries.
 - Criteria marked unknown can be read from the message only with a quote. timeline: within_1_month, 1_to_3_months or later. role: decision_maker, influencer or researcher. fit: strong, partial or weak.
 - Never guess the budget. Do not calculate scores: the system does it.
 - Do not judge a person by name, spelling, language or nationality.
-- List contradictions between the answers and the message.
+- A contradiction is an answer that says one thing while the message says another. An answer marked unknown is never a contradiction.
+- Check every answer against the message, one by one: budget, timeline, role and fit.
 - Up to 3 questions, for what is still unknown.
-- First reply: at most 100 words, specific and friendly, no prices or promises that were not supplied."""
+- First reply: at most 100 words, specific and friendly, no prices or promises that were not supplied. Do not repeat private things, such as who in the family decides about money, and do not mention contradictions. End with one easy question about the job itself."""
 
     def prepare(self, inp, ctx):
         spam = [w for w, bad in (("many links", len(URL.findall(inp.message)) > 2), ("typical spam words", bool(re.search(r"\b(crypto investment|backlinks?|guest post|casino|viagra|seo ranking first page)\b", inp.message, re.I))),
@@ -75,7 +82,7 @@ You help a small team answer new enquiries.
             ctx.need_review("This looks like spam")
         answers = {k: getattr(inp, k) for k in SHARE}
         info = self.lines(contact=inp.contact_name, company=inp.company, we_sell=inp.what_you_sell, ideal_customer=inp.ideal_customer, **answers)
-        return Prepared({"answers": answers, "spam_signs": spam}, f"{info}\n\nMESSAGE\n{inp.message}")
+        return Prepared({"answers": answers, "answers_given": dict(answers), "spam_signs": spam}, f"{info}\n\nMESSAGE\n{inp.message}")
 
     @staticmethod
     def score(answers: dict, w: Weights) -> dict:
@@ -97,6 +104,8 @@ You help a small team answer new enquiries.
             ctx.warn(f"The message changed the tier from {before['tier']} to {prep.facts['tier']}.")
         prep.facts["still_unknown"] = [k for k, v in ans.items() if v == "unknown"]
         prep.facts["next_step"] = {"Hot": "Contact today", "Warm": "Contact this week", "Cold": "Send a polite reply"}[prep.facts["tier"]]
+        given = prep.facts["answers_given"]
+        out.contradictions = [c for c in out.contradictions if given[c.criterion] != "unknown" and quote_in(c.quote, inp.message, 4)]
         if out.contradictions:
             ctx.need_review("The answers and the message do not match")
         if words(out.first_reply) > 110:
@@ -111,7 +120,7 @@ You help a small team answer new enquiries.
         f = prep.facts
         return "\n\n".join([f"# {f['tier']}: {f['score']} out of 100", f"**Next step:** {f['next_step']}.", f"**Need:** {out.need}", table(["Criterion", "Answer", "Points"], [[k.capitalize(), f["answers"][k].replace("_", " "), f["points"][k]] for k in SHARE]),
                             "## Read from the message\n\n" + bullets(f"{r.criterion}: {r.value.replace('_', ' ')} (\"{r.quote}\")" for r in out.readings) if out.readings else "Nothing was added from the message.",
-                            "## Contradictions\n\n" + bullets(out.contradictions), "## Questions\n\n" + bullets(out.questions), f"## First reply\n\n{out.first_reply}"] + ([f"Possible spam: {', '.join(f['spam_signs'])}."] if f["spam_signs"] else []))
+                            "## Contradictions\n\n" + bullets(f"{c.criterion.capitalize()}: {c.explanation} (\"{c.quote}\")" for c in out.contradictions), "## Questions\n\n" + bullets(out.questions), f"## First reply\n\n{out.first_reply}"] + ([f"Possible spam: {', '.join(f['spam_signs'])}."] if f["spam_signs"] else []))
 
     @classmethod
     def example(cls):

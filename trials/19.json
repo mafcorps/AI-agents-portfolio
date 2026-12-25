@@ -1,0 +1,16 @@
+{
+  "language": "Portuguese",
+  "business_name": "Loja Mar",
+  "support_contact": "ajuda@example.com",
+  "question": "Posso devolver um fato de banho que já usei?",
+  "documents": [
+    {
+      "title": "Trocas",
+      "text": "Aceitamos devoluções até 30 dias depois da compra, com talão. As peças têm de vir com a etiqueta."
+    },
+    {
+      "title": "Perguntas",
+      "text": "Os portes são grátis a partir de 50 euros. Entregamos em 3 dias úteis."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 20 small AI agents for small businesses. Each one does one job, checks its own work and tells you when a person must look.
 
-**Status:** the code is complete and tested with simulated AI. All 20 also gave a useful answer with the real AI, with one made-up example each. No agent is ready for customers yet. See [docs/READINESS.md](docs/READINESS.md).
+**Status:** the code is complete and tested with simulated AI. All 20 were also tried with the real AI, on one easy and one hard example each. No agent works without a person: read every result before a customer sees it. See [docs/READINESS.md](docs/READINESS.md).
 
 ## The agents
 
@@ -76,7 +76,8 @@ For real use, n8n and Docker, follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 | `microagents/` | The Python code: shared core, 20 agents, API and command line |
 | `agents/` | A guide and an example input for each agent |
 | `n8n/connected/` | 20 workflows that use the Python service. All checks are active |
-| `n8n/standalone/` | 20 simpler workflows that need only n8n |
+| `n8n/standalone/` | 20 simpler workflows that need only n8n. They do not have the repairs of version 1.2.0 |
+| `trials/` | One harder, realistic input with traps for each agent, and what a good answer looks like |
 | `tests/` | Automated tests |
 | `docs/` | Everything else, starting with [ECOSYSTEM.md](docs/ECOSYSTEM.md) |
 | `scripts/` | Builds the connected workflows and the agent guides |

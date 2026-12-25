@@ -11,5 +11,12 @@
     "address",
     "phone",
     "photos"
+  ],
+  "missing": [
+    "opening_hours",
+    "website",
+    "description",
+    "services_with_prices",
+    "booking_link"
   ]
 }

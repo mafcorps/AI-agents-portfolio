@@ -53,8 +53,9 @@ class CrisisFeedback(Agent):
     instructions = """
 You help a business answer a negative review.
 - Public reply: at most 90 words, sounds like a person, names the actual complaint and does not get defensive.
-- Say sorry for the experience. Do not confirm facts nobody checked, blame anyone or explain internal problems.
+- Say sorry for the experience. Make clear that these are the words of the customer, for example "the wait you describe". Do not confirm facts nobody checked, blame anyone or explain internal problems.
 - Offer compensation only if an authorised offer is supplied. Never invent contact details: use the contact channel supplied, or invite the customer to talk to the team.
+- When the review is about health, injury, crime or discrimination, the public reply does not repeat those details and does not say sorry for them as facts. It says that we take the message very seriously and gives the contact.
 - No private data in the public reply. For health businesses, never confirm that the person was a patient.
 - Internal email: short, with the facts, the open questions and what to do today. Causes are hypotheses.
 - Patterns: only with a quote from a previous complaint."""
@@ -64,6 +65,8 @@ You help a business answer a negative review.
         floor = "High" if flags else "Medium" if inp.rating == 1 else "Low"
         if inp.review_date and inp.review_date > ctx.today:
             ctx.warn("The review date is in the future.")
+        if not inp.contact_channel:
+            ctx.warn("No public contact was supplied, so the reply cannot say where to write. Add an email or phone before you publish.")
         if inp.rating >= 4:
             ctx.warn("This rating is positive. The agent is made for negative reviews.")
         info = self.lines(business=inp.business_name, type=inp.business_type, platform=inp.platform, customer=inp.customer_name, rating=f"{inp.rating} of 5", review_date=inp.review_date, contact_channel=inp.contact_channel,
@@ -82,6 +85,9 @@ You help a business answer a negative review.
         if not inp.authorised_offer and PROMISE.search(out.public_reply):
             ctx.warn("The public reply mentions compensation that nobody authorised.")
             ctx.need_review("Unauthorised promise in the reply")
+        repeated = sorted({m.group(0).lower() for m in SERIOUS.finditer(out.public_reply)})
+        if repeated:
+            ctx.warn(f"The public reply repeats serious details ({', '.join(repeated)}). That can read as an admission. Take them out.")
         allowed = norm(prep.content)
         loose = [c for c in EMAIL.findall(out.public_reply) + URL.findall(out.public_reply) if norm(c) not in allowed]
         if loose:

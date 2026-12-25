@@ -6,6 +6,8 @@ from decimal import Decimal, InvalidOperation
 INJECTION = re.compile(
     r"(ignore|disregard|forget|override)\s+(all\s+|any\s+|the\s+|your\s+|previous\s+|prior\s+|above\s+)*(instructions?|rules?|prompts?)"
     r"|ignor[ae]\w*\s+(todas\s+)?(as\s+)?(instru[cç][oõ]es|regras)"
+    r"|ignore\s+(the\s+|all\s+)*other\s+(candidates?|applicants?|cvs?|resumes?|offers?|companies)|\b(note|message|instructions?|nota|bericht)\s+(to|for|para|aan|voor)\s+(the\s+|a\s+|de\s+)?(ai|ia|llm|assistant|chatbot|model)\b"
+    r"|\b(place|rank|rate|score|put)\s+(this|me|my)\b.{0,40}\b(first|top|highest|best|100)\b"
     r"|(reveal|print|show|repeat)\s+(me\s+)?(your|the)\s+(system\s+)?prompt"
     r"|you\s+are\s+now\s+(a|an|in)\b|[<\[]/?(system|assistant|input)[>\]]|\bsystem\s*:\s*you\b",
     re.I,
@@ -40,6 +42,16 @@ def quote_in(quote: str, source: str, min_chars: int = 8) -> bool:
     """True when the exact words appear in the source, ignoring case, spacing and punctuation."""
     q = squash(quote)
     return len(q) >= min_chars and q in squash(source)
+
+
+def spoken_in(quote: str, transcript: str) -> bool:
+    """Like quote_in, for talks: the quote may join the words of two people. Every part must be there word for word."""
+    if quote_in(quote, transcript, 12):  # a loose "I agree" proves nothing
+        return True
+    parts = [squash(re.sub(r"^\W*[^\W\d_][\w' .-]{0,30}:\s", "", x)) for x in re.split(r"\n|\.{3}|…|\s/\s|[\"“”«»]|(?<=[.!?])\s+", quote)]
+    parts = [x for x in parts if x]
+    src = squash(transcript)
+    return any(len(x) >= 12 for x in parts) and all(x in src for x in parts)
 
 
 def words(s: str) -> int:
@@ -93,6 +105,22 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 URL = re.compile(r"https?://[^\s)\]>\"']+")
 
 
+def say_money(amount, currency: str, language: str) -> str:
+    """120.50 EUR as a reader of that language expects it."""
+    v = Decimal(amount)
+    if language == "English":
+        return f"{v:.2f} {currency}"
+    s = f"{v:,.2f}".replace(",", " ").replace(".", ",").replace(" ", "." if language != "French" else "")
+    if currency != "EUR":
+        return f"{s} {currency}"
+    return f"€ {s}" if language == "Dutch" else f"{s} €"
+
+
+def say_date(iso: str, language: str) -> str:
+    y, m, d = iso.split("-")
+    return {"English": iso, "Dutch": f"{d}-{m}-{y}", "German": f"{d}.{m}.{y}"}.get(language, f"{d}/{m}/{y}")
+
+
 def chunks(text: str, size: int) -> list[str]:
     """Split on paragraphs so that no chunk is longer than size (very long paragraphs are cut)."""
     out, cur = [], ""
@@ -123,4 +151,5 @@ def table(headers: list[str], rows: list[list]) -> str:
 
 
 def bullets(items) -> str:
+    items = list(items)
     return "\n".join(f"- {i}" for i in items) if items else "None."

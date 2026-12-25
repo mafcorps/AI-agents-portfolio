@@ -47,6 +47,7 @@ class ContentForge(Agent):
 You turn one article into three pieces: an X thread, a LinkedIn carousel and a sales email.
 - The article is the only source of facts. No statistic, date, quote or trend from anywhere else.
 - Thread: 8 to 12 posts, each at most 270 characters, without numbering.
+- The call to action always stands as its own sentence, never after a comma.
 - Carousel: 8 to 10 slides with one idea each, at most 40 words per slide.
 - Email: about the reader's problem, not a summary of the article.
 - The last post, the last slide and the email must contain the main CTA exactly as written. No other offer and no invented link.

@@ -24,7 +24,7 @@ SPECIAL = {  # lists of small records, written one per line
     "limits": ("Limits (one per line: category: amount)", ":", ["category", "per_expense"]),
     "sales_history": ("Past cases (one per line: objection | answer | won, progressed, lost or unknown)", "|", ["objection", "response", "outcome"]),
 }
-WORDS = {"cvs": "CVs (PDF)", "invoices": "Invoices (CSV)", "expenses": "Expenses (CSV)", "receipts": "Receipts (photos)", "main_cta": "Main call to action", "documents": "Your information (manual, FAQ or policy)", "files": "Or PDF files"}
+WORDS = {"has": "Checked and present on the profile", "missing": "Checked and missing on the profile", "cvs": "CVs (PDF)", "invoices": "Invoices (CSV)", "expenses": "Expenses (CSV)", "receipts": "Receipts (photos)", "main_cta": "Main call to action", "documents": "Your information (manual, FAQ or policy)", "files": "Or PDF files"}
 
 
 def label(k):

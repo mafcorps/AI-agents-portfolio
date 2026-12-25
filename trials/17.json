@@ -1,0 +1,12 @@
+{
+  "language": "Portuguese",
+  "first_name": "Rita",
+  "role": "Empregada de loja",
+  "start_date": "2027-01-04",
+  "manager": "Inês",
+  "experience": "Junior",
+  "handbook": {
+    "filename": "manual.txt",
+    "content_base64": "TUFOVUFMIERBIExPSkEKSG9yw6FyaW86IGFicmltb3Mgw6BzIDEwOjAwIGUgZmVjaGFtb3Mgw6BzIDE5OjAwLiBBIGVxdWlwYSBjaGVnYSAxNSBtaW51dG9zIGFudGVzIGRhIGFiZXJ0dXJhLgpDYWl4YTogbm8gcHJpbWVpcm8gZGlhIG5pbmd1w6ltIG1leGUgbmEgY2FpeGEgc296aW5oby4gQSBmb3JtYcOnw6NvIGRhIGNhaXhhIMOpIGZlaXRhIGNvbSBhIEluw6pzIGUgZGVtb3JhIGR1YXMgaG9yYXMuClRyb2NhczogYWNlaXRhbW9zIHRyb2NhcyBhdMOpIDMwIGRpYXMgY29tIHRhbMOjby4gU2VtIHRhbMOjbywgY2hhbWEgYSByZXNwb25zw6F2ZWwuCkZhcmRhczogYSBmYXJkYSDDqSBlbnRyZWd1ZSBubyBwcmltZWlybyBkaWEuCkZhbHRhczogYXZpc2EgYSBJbsOqcyBwb3IgdGVsZWZvbmUgYXTDqSDDoHMgODozMC4KU2VndXJhbsOnYTogbnVuY2EgbGV2YW50ZXMgY2FpeGFzIGNvbSBtYWlzIGRlIDE1IHF1aWxvcyBzb3ppbmhhLiBPIGV4dGludG9yIGVzdMOhIGFvIGxhZG8gZG8gYXJtYXrDqW0uCkludmVudMOhcmlvOiDDqSBmZWl0byBuYSBwcmltZWlyYSBzZWd1bmRhLWZlaXJhIGRlIGNhZGEgbcOqcywgZGFzIDE5OjAwIMOgcyAyMTowMC4="
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "language": "Portuguese",
+  "company_name": "Oficina Rosa",
+  "company_email": "contas@example.com",
+  "payment_instructions": "Transferência para a conta indicada na fatura.",
+  "invoices": {
+    "filename": "faturas.csv",
+    "content_base64": "aW52b2ljZV9udW1iZXI7Y3VzdG9tZXJfbmFtZTtjdXN0b21lcl9lbWFpbDtkdWVfZGF0ZTthbW91bnQ7cGF5bWVudF9zdGF0dXMKRi0xMDE7Q2Fmw6kgU29sO3NvbEBleGFtcGxlLmNvbTsyMDI2LTEyLTE4OzEyMCw1MDt1bnBhaWQKRi0xMDI7VGFsaG8gTGltYTtsaW1hQGV4YW1wbGUuY29tOzIwMjYtMTEtMjA7MS4yNTA7dW5wYWlkCkYtMTAzO0xvamEgTWFyO21hckBleGFtcGxlLmNvbTsyMDI2LTEwLTAxOzM0MCwwMDtkaXNwdXRlZApGLTEwNDtCYXIgUmlvOzsyMDI2LTExLTMwOzg5LDkwO3VucGFpZApGLTEwNTtDYWbDqSBTb2w7c29sQGV4YW1wbGUuY29tOzIwMjctMDEtMTU7NjAsMDA7dW5wYWlkCkYtMTA2O1BhZGFyaWEgTm92YTtub3ZhQGV4YW1wbGUuY29tOzIwMjYtMTItMDE7NzUsMDA7cGFpZApGLTEwMTtDYWbDqSBTb2w7c29sQGV4YW1wbGUuY29tOzIwMjYtMTItMTg7MTIwLDUwO3VucGFpZApGLTEwNztHaW7DoXNpbyBWaWxhO3ZpbGFAZXhhbXBsZS5jb207MjAyNi0xMS0xMDs0MTAsMDA7dW5wYWlk"
+  }
+}

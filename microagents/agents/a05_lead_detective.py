@@ -58,6 +58,7 @@ You research a company before a first sales contact.
 - A pain point with a quote is supported. Without a quote it is a hypothesis: leave quote and url empty. Having none is a valid answer.
 - Never say you saw a LinkedIn profile. Never write about the private life of a person.
 - Connection request: at most 300 characters and no sales pitch. First message: at most 120 words, starts from a real fact and ends with the call to action exactly as written. Follow-up: at most 80 words, no pressure.
+- The first message sounds like one person writing to another. Never "X says that" and no description of the source.
 - If the results may be about another company, answer "unsure" or "no" and leave facts and pain_points empty. Do not describe other companies as if they were this one.
 - The messages are read by the contact. Never mention searching, results, verifying or doubt about who they are. Without a real fact, say in one sentence what we sell and why it can help their kind of company."""
 
@@ -112,10 +113,11 @@ You research a company before a first sales contact.
         return out
 
     def report(self, inp, prep, out):
+        used = {f.url for f in out.facts} | {p.url for p in out.pain_points if p.url}
         rows = [[p.pain_point, s, p.quote, p.url, p.how_we_help] for p, s in zip(out.pain_points, prep.facts["pain_point_status"])]
         return "\n\n".join([f"# Lead report: {inp.company_name}", out.summary, "## Verified facts\n\n" + table(["Fact", "Quote", "Source"], [[f.fact, f.quote, f.url] for f in out.facts]),
                             "## Possible needs\n\n" + table(["Need", "Status", "Quote", "Source", "How you help"], rows), f"## Connection request\n\n{out.connection_request}", f"## First message\n\n{out.first_message}",
-                            f"## Follow-up\n\n{out.follow_up}", "## Verify before contact\n\n" + bullets(out.verify_first), "## Sources\n\n" + bullets(f"[{s['title']}]({s['url']})" for s in prep.facts["sources"])])
+                            f"## Follow-up\n\n{out.follow_up}", "## Verify before contact\n\n" + bullets(out.verify_first), "## Sources\n\n" + (bullets(f"[{s['title']}]({s['url']})" for s in prep.facts["sources"] if s["url"] in used) if used else f"{len(prep.facts['sources'])} pages were read and none could be confirmed as this company, so none is used.")])
 
     sample_results = [{"title": "Tulp Dental grows", "url": "https://example.com/tulp", "date": "2026-12-10", "content": "Tulp Dental will open two clinics in The Hague. Patients say it is hard to reach the clinic by phone."}]
 

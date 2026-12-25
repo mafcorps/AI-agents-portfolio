@@ -1,10 +1,12 @@
 import re
+from decimal import Decimal
 from collections import Counter
 from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
 from ..core.contract import Agent, AgentInput, FileInput, Prepared
+from ..core.labels import translate
 from ..core.text import bullets, chunks, norm, numbers, table
 
 Lang = Literal["English", "Portuguese", "Spanish", "French", "German", "Italian", "Dutch", "Chinese", "Japanese"]
@@ -74,13 +76,18 @@ You are a technical translator.
 
     def generate(self, inp, prep, ctx):
         gl = "\n".join(f"{t.source} = {t.target}" for t in inp.glossary) or "None"
-        info = self.lines(source_language=inp.source_language, target_language=inp.target_language, industry=inp.industry, specialisation=inp.specialisation, style=inp.style, requests=inp.additional_instructions)
+        info = self.lines(source_language=inp.source_language, target_language="European Portuguese, as in Portugal" if inp.target_language == "Portuguese" else inp.target_language, industry=inp.industry, specialisation=inp.specialisation, style=inp.style, requests=inp.additional_instructions)
         texts, terms, amb, mismatch = [], {}, [], False
         for n, part in enumerate(chunks(prep.content, self.PART), 1):
             r = ctx.ask(self.system(inp, ctx), f"<input>\n{self.fence(info)}\n\nGLOSSARY\n{self.fence(gl)}\n\nDOCUMENT PART {n}\n{self.fence(part)}\n</input>", Part)
-            a, b = Counter(numbers(part)), Counter(numbers(r.translation))
-            if a != b:
-                lost, new = list((a - b).elements()), list((b - a).elements())
+            a, b = Counter(numbers(part)), Counter(numbers(re.sub(r"(?<![\d.,])(\d{1,3})[ \u00a0\u202f](?=\d{3}(?!\d))", r"\1", r.translation)))
+            lost, new = list((a - b).elements()), list((b - a).elements())
+            for x in list(new):  # 1,500 in English is 1.500 in Portuguese: the same number
+                same = next((y for y in lost if Decimal(y) in (Decimal(x) * 1000, Decimal(x) / 1000) and re.search(r"\d[.,]\d{3}\b", r.translation + part)), None)
+                if same:
+                    lost.remove(same)
+                    new.remove(x)
+            if lost or new:
                 ctx.warn(f"Part {n}: check the numbers. Missing: {', '.join(lost) or 'none'}. New: {', '.join(new) or 'none'}.")
                 ctx.need_review("Numbers differ between the original and the translation")
             if len(r.translation) < len(part) * 0.45 and inp.target_language not in ("Chinese", "Japanese"):
@@ -98,8 +105,13 @@ You are a technical translator.
         return Output(translation="\n\n".join(texts), terms=list(terms.values()), ambiguities=amb)
 
     def report(self, inp, prep, out):
-        return "\n\n".join([f"# Translation into {inp.target_language}", out.translation, "---", "## Terms\n\n" + table(["Original", "Translation"], [[t.original, t.translated] for t in out.terms]), "## Passages to check\n\n" + bullets(out.ambiguities),
+        return "\n\n".join([f"# Translation into {inp.target_language}", out.translation, "---", "## Term list\n\n" + table(["Original", "Translation"], [[t.original, t.translated] for t in out.terms]), "## Passages to check\n\n" + bullets(out.ambiguities),
                             "This is not a certified translation."])
+
+    def localise(self, report, language):
+        """The translated document itself must stay exactly as it is."""
+        doc, line, notes = report.rpartition("\n\n---\n\n")
+        return doc + line + translate(notes, language)
 
     @classmethod
     def example(cls):

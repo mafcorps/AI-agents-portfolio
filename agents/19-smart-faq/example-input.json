@@ -1,0 +1,11 @@
+{
+  "business_name": "Blend",
+  "question": "Can I wash the jug in the dishwasher?",
+  "documents": [
+    {
+      "title": "Manual",
+      "text": "The blender has a 2 year guarantee. Do not put the motor base in water. The jug can go in the dishwasher."
+    }
+  ],
+  "support_contact": "help@example.com"
+}

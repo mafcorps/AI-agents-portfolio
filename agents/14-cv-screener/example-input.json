@@ -1,0 +1,22 @@
+{
+  "cvs": [
+    {
+      "filename": "a.txt",
+      "content_base64": "UmVjZXB0aW9uaXN0IGF0IEhvdGVsIEV4YW1wbGUsIDIwMjEtMjAyNS4gU3BlYWtzIER1dGNoIGFuZCBFbmdsaXNoLiBVc2VzIEV4Y2VsIGV2ZXJ5IGRheS4KRGF0ZSBvZiBiaXJ0aDogMTk5MC0wMS0wMQ=="
+    },
+    {
+      "filename": "b.txt",
+      "content_base64": "QmFyaXN0YSBhdCBFeGFtcGxlIENvZmZlZS4gU3BlYWtzIEVuZ2xpc2ggYW5kIFNwYW5pc2guIFRyYWluZWQgZm91ciBjb2xsZWFndWVzLg=="
+    }
+  ],
+  "job_title": "Receptionist",
+  "job_description": "Front desk of a small clinic.",
+  "must_have": [
+    "Speaks Dutch",
+    "Excel"
+  ],
+  "nice_to_have": [
+    "Hotel experience"
+  ],
+  "candidates_informed": true
+}

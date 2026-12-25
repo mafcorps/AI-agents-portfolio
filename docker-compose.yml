@@ -1,0 +1,19 @@
+# The agents and n8n on your own computer. Both are only reachable from this computer.
+services:
+  agents:
+    build: .
+    env_file: .env
+    ports: ["127.0.0.1:8020:8020"]
+    volumes: ["runs:/app/runs"]
+    restart: unless-stopped
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.50.20
+    environment:
+      GENERIC_TIMEZONE: Europe/Amsterdam
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: ["n8n_data:/home/node/.n8n"]
+    restart: unless-stopped
+volumes:
+  runs:
+  n8n_data:

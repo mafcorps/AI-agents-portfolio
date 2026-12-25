@@ -1,0 +1,15 @@
+{
+  "business_name": "Bella Napoli",
+  "location": "The Hague",
+  "category": "Italian restaurant",
+  "services": "Pizza, pasta, takeaway",
+  "reviews": [
+    "Great pizza and friendly staff.",
+    "We waited an hour for our food."
+  ],
+  "has": [
+    "address",
+    "phone",
+    "photos"
+  ]
+}
